@@ -12,8 +12,8 @@ The core file access protocol in EOS is the **XRootD** protocol: it provides add
 * **third-party copy mechanism** **TPC** including a file integrity check based on file checksums on both ends
 * a wait instruction to let a client replay a request after a given time period and a waitresp instruction to let a client wait for an asynchronous callback response from the server
 
-The current production version of EOS is named like a gemstone: Diopside.  An alternative name for the production 
-release is EOS Version 5 (EOS5).
+The current production version of EOS is named like a gemstone: Diopside.  The Version for the production 
+release is 5.X (EOS5).
 
 ## Architecture
 ### Schema
