@@ -39,7 +39,7 @@ Replication from leader to follower(s) is using RAFT journals. The supported dat
 
 ### Views
 
-EOS implements 4 conceptual views on filesystems:
+EOS provides four conceptual views on filesystems storing data:
 * space view
 * node ivew
 * group view
