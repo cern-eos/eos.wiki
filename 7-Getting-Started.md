@@ -78,17 +78,43 @@ If you configure your EOS instance to have name **eosfoo** you will see somethin
 Now we want to attach local disk space to our EOS instance. In this example we will register four filesystems to our instance. The filesystems can be on a single or individual partitions. 
 
 ```
-# create four directories to be used as seperate EOS filesystems
+# create four directories to be used as separate EOS filesystems and own them with the `daemon` account
 for name in 01 02 03 04; do
   mkdir -p /data/fst/$name; 
+  chown daemon:daemon /data/fst/$name
 done
 ```
 ```
 # register all sub-directories under /data/fst as EOS filesystems
 eosfstregister -r /data/fst/ default:4
 ```
-The `eosfstregister` command lists all directories under `/data/fst/` and assumes that is has to register 4 filesystem to the *default* space `default:4` (See `eosfstregister -h` for the command syntax).
+The `eosfstregister` command lists all directories under `/data/fst/` and assumes that is has to register 4 filesystem to the *default* space indicated by the parameter `default:4` (See `eosfstregister -h` for the command syntax). Before filesystems are usable, they have to be owned by the `daemon` account. 
 
+### Exploring EOS Views
+Now you are ready to check-out the four views EOS provides:
+```
+eos space ls
+```
+
+```
+eos node ls
+```
+
+```
+eos group ls
+```
+
+```
+eos fs ls 
+```
+
+You will notice, that in all this views you either see `active=0` or `offline`. The last step before using our storage setup is to enable the default space:
+
+```
+eos space set default on
+```
+
+You can now see everyting as `online` and `active` in the four views.
 
 
 
