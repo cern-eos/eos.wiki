@@ -13,7 +13,7 @@ The classical configuration includes the following configuration files:
 You can find an example `sysconfig` file with explanation of configuration variables under `/etc/sysconfig/eos_env.example`
 The configuration files coming from an RPM installation have useful default settings. The main changes required in the static xrootd configuration files are concerning plug-ins (e.g. add HTTP(s) plug-ins) or authentication mechanisms and their logical ordering. Individual configuration settings are picked up in topical chapters. 
 
-# Classical systemd Services
+# Classical `systemd` Services
 The systemctl services for the four types of daemon are:
 ```
 systemctl start|stop|status xrootd@quarkdb
