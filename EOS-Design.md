@@ -2,7 +2,7 @@
 
 The core file access protocol in EOS is the **XRootD** protocol: it provides additional features when compared to widespread protocols like FTP, NFS or HTTP(S) e.g
 
-* strong authentication **mechanisms
+* **strong authentication** mechanisms
 * a versatile **redirection protocol** used to separate metadata and data access, for storage federations and error recovery
 * efficient r**emote file access** in LAN and WAN environ- ments through latency compensation techniques using vector read and write requests
 * **third-party copy mechanism** **TPC** including a file integrity check based on file checksums on both ends
