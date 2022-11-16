@@ -142,7 +142,7 @@ and you can find out a lot information about this file e.g. the *adler32* checks
 eos file info /eos/dev/test/passwd
 ```
 
-# Read and Write using /eos/ mounts
+### Read and Write using /eos/ mounts
 
 We can FUSE mount our EOS instance on the same node just doing:
 ```
