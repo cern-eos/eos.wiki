@@ -68,13 +68,11 @@ EOS allows to define storage policies e.g. how files are stored or which checksu
 * URL policies - they are attached to a single operation as part of a URL
 
 A simple example of a directory policy to define to store files erasure coded on 12 HDDs is shown here:
-
 ```
 eos ls /eos/attrdir
 sys.forced.layout="raid6" 
 sys.forced.nstripes="12" 
 sys.forced.space="erasure"
-
 ```
 
 
