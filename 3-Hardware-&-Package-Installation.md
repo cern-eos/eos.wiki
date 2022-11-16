@@ -134,8 +134,8 @@ The EOS client only (EOS Shell +FUSE filesystem) is additionally available on:
 | Fedora 37       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-37/                                |
 
 
-## Client RPM Installation
-`yum install eos-client`
+## Client+FUSE RPM Installation
+`yum install eos-client eos-fusex`
 
 ## Server RPM Installation
 `yum install eos-server`
@@ -165,7 +165,7 @@ e.g., for a "amd64" machine with ubuntu "focal" that would be
 
 ## Client APT Installation 
 
-Once the repository are properly configured, you can simply run
+Once the repository are properly configured, you install the Client+FUSE packages:
 
 ```
    curl -sL http://storage-ci.web.cern.ch/storage-ci/storageci.key | sudo apt-key add -
@@ -173,9 +173,6 @@ Once the repository are properly configured, you can simply run
    sudo apt install eos-client eos-fusex
 ```
 
-In case EOS access as filesystem is wanted, EOS-FUSEX needs then to be
-configured as per
-https://gitlab.cern.ch/dss/eos/-/blob/master/fusex/README.md
 
 
 
