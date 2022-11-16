@@ -58,8 +58,6 @@ Filesystems are identified by a storage path, the host where they are attached, 
 EOS has a very feature rich interface for authentication and user mapping: the virtual ID concept. Clients are mapped based on their chosen authentication method and rules to a virtual identity `vid` (uid/gid pair) inside EOS, which defines the ownership of files and directories. Besides dynamic mapping you can assign `roles` to each `vid`. This is useful if you want to allow people/services to act on behalf of everyone or a subset of identities.
 <img width="861" alt="Screenshot 2022-11-16 at 17 54 05" src="https://user-images.githubusercontent.com/2655845/202243780-fa887d79-afab-44e6-9b67-827dbe42905a.png">
 
-
-
 ### Policies
 EOS allows to define storage policies e.g. how files are stored or which checksums are computed for files, when they have been uploaded. These policies are defined with the following scopes:
 * Space policies - they are valid for everything happening within a given space
@@ -75,4 +73,23 @@ sys.forced.nstripes="12"
 sys.forced.space="erasure"
 ```
 
+### GEO Tagging and Scheduling
+EOS allows to assign GEO tags to clients based on IPs and to each node hosting filesystems. The client GEO tags are used to match against filesystem GEO tags to apply various placement policies e.g. a possible placement policy could be to store files as close as possible to a client.
 
+### Microservices
+
+Each EOS system contains a set of configurable microservices. 
+
+* **Balancers** - three services to balance the volume usage on filesystems under various aspects
+   * Balancer - Balancing usage between filesystems inside each group
+   * Group Balancer - Balancing usage between groups within a space
+   * Geo Balancer - Balancing usage between geographic locations
+* **Converter Engine** - a queue system to execute jobs to change how a file is stored e.g. change from single to two-fold replication
+* **Lifecycle Management** - automatisation for disk/node replacement e.g. empty a disk which should go out of production
+* **LRU Engine **- a service to trigger clean-up or conversion policies by scanning the EOS namespace e.g. create a temporary space where files get automatically cleaned up after 30 days
+* **Inspector** - an accounting service reporting statistics how files are stored in an EOS instance e.g. to see how much data in an instance is stored with replication or erasure coding
+* **Storage Consistency Check and Repair** - a distributed service to identify inconsistencies in data and meta-data and to run automatic repair actions to achieve consistency
+* **Workflow Engine **- a queue system processing storage events e.g. to inform an external service like the CERN Tape Archive service that a new file has been uploaded and should be migrated to tape storage
+
+
+* 
