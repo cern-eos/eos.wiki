@@ -54,7 +54,15 @@ The *fs view* contains all the configured filesystems. The *node view* arranges 
 
 Filesystems are identified by a storage path, the host where they are attached, an internal filesystem ID assigned by EOS (1..65534) and a randomly generated UUID, which serves as an identification label stored on each filesystem.
 
+### Mapping
+EOS has a very feature rich interface for authentication and user mapping: the virtual ID concept. Clients are mapped based on their chosen authentication method and rules to a virtual identity `vid` (uid/gid pair) inside EOS, which defines the ownership of files and directories. Besides dynamic mapping you can assign `roles` to each `vid`. This is useful if you want to allow people/services to act on behalf of everyone or a subset of identities.
 
+### Policies
+EOS allows to define storage policies e.g. how files are stored or which checksums are computed for files, when they have been uploaded. These policies are defined with the following scopes:
+* Space policies - they are valid for everything happening within a given space
+* Application/Group/User policies - they are valid for identified client applications/groups/users
+* Directory policies - they are valid for children inside a directory
+* URL policies - they are attached to a single operation as part of a URL
 
 
 
