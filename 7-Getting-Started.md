@@ -128,13 +128,13 @@ You can now see everything as `online` and `active` in the four views.
 ### Read and Write using CLI
 We can now upload and download our first file to our storage system. We will create a new directory and define a storage policy, to store files as single replica files (one copy):
 ```
-eos mkdir /eos/dev/test/
-eos attr set default=replica /eos/dev/test/
-eos attr set sys.forced.nstripes=1 /eos/dev/test/
-eos chmod 777 /eos/dev/test/
-eos cp /etc/passwd /eos/dev/test/
-eos cp /eos/dev/test/passwd /tmp/passwd
-diff /etc/passwd /tmp/passwd
+eos mkdir /eos/dev/test/                            #create directory
+eos attr set default=replica /eos/dev/test/         #define default replication policy
+eos attr set sys.forced.nstripes=1 /eos/dev/test/   #define to have one replica only
+eos chmod 777 /eos/dev/test/                        #allow everybody to write here
+eos cp /etc/passwd /eos/dev/test/                   #upload a test file
+eos cp /eos/dev/test/passwd /tmp/passwd             #download the test file
+diff /etc/passwd /tmp/passwd                        #compare with original file
 ```
 
 You can list the directory where the file was stored:
