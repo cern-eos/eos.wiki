@@ -1,8 +1,8 @@
 Our recommended way to install a production ready EOS instance is using RPM configuration.
 
-# Get an EOS Instance in five minutes using new EOS5 configuration
+# EOS up in 5 minutes
 
-We will start setting up a complete EOS installation on a single physical machine. Later we will demonstrate the steps to add high-availablity to MGMs/QDBs and how to scale-out FST nodes. All commands have to be issued using the `root` account!
+We will start setting up a complete EOS installation on a single physical machine using the EOS5 configuration method. Later we will demonstrate the steps to add high-availablity to MGMs/QDBs and how to scale-out FST nodes. All commands have to be issued using the `root` account!
 
 Grab a machine with CentOS7,8,8/9 Stream. Only the repository setup differs for these platforms (shown is the CentOS9 Stream installation):
 
@@ -27,6 +27,11 @@ eos daemon run fst
 
 **NOTE**
 Each command prints commands executed during the daemon initialization phase and the XRootD configuration file used. In reality each EOS service is an XRootD server process with dedicated plug-in and configuration. The init phases have been designed to be able to startup a service without doing ANY customized configuration bringing good defaults.
+
+You should be able to see the running daemons doing:
+```
+ps aux | grep eos
+```
 
 ### Using the CLI
 Your EOS installation is now up and running. We are now starting the CLI to inspect and configure our EOS instance:
