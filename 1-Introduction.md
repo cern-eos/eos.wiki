@@ -15,6 +15,6 @@ The CERN Tape Archive CTA uses EOS as the user facing disk storage system which 
 ### CERNBox - Sync & Share
 A second CERN service leveraging EOS functionality is CERNBox [6]. CERNBox provides Sync&Share functionality offering at least 1 terabyte of personal space to users or projects. Other features include a web portal, sync clients for most common platforms and reliance on the open-source ownCloud file hosting suite.
 
-### Development
+### Driving Development
 EOS development has been driven over the last decade by requirements coming from the above use cases and a very diverse user community. Several features and functionalities of EOS are provided in neither conventional POSIX oriented nor cloud storage systems. 
 
