@@ -37,6 +37,19 @@ KV data is stored in RocksDB databases on each node.
 
 Replication from leader to follower(s) is using RAFT journals. The supported data structures are **hashes, sets, strings, leases, multi** and **pubsub**. 
 
+### Views
+
+EOS implements 4 conceptual views on filesystems:
+* space view
+* node ivew
+* group view
+* fs view
+<img width="1230" alt="Screenshot 2022-11-16 at 16 43 46" src="https://user-images.githubusercontent.com/2655845/202226472-bcbf4536-d6b2-4152-b063-5483d8fd78a5.png">
+
+The *fs view* contains all the configured filesystems. The *node view* arranges filesystems grouped by their hosting FST node. The *group view* arranges filesystems grouped by their scheduling group. The *space view* lists filesystems by placement space. What is called a *space* in EOS is called a *pool* in other storage systems. What is called *scheduling group* in EOS is often called *placement group* in other implementations.
+
+
+
 
 
 
