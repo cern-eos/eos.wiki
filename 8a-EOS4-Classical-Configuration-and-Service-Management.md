@@ -21,11 +21,12 @@ systemctl start|stop|status eos@mq
 systemctl start|stop|status eos@mgm
 systemctl start|stop|status eos@fst
 ```
-The logical startup order justified by their dependencies should be 
+The logical startup order justified by their dependencies should be: 
 1. QDB
 2. MQ
 3. MGM
 4. FSTs
+
 The MGM service requires QDB and MQ to be up.
 The FST Service requires QDB and MGM to be up.
 
