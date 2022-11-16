@@ -72,7 +72,7 @@ path=/eos/dev/proc/token/
 path=/eos/dev/proc/tracker/
 path=/eos/dev/proc/workflow/
 ```
-If you configure your EOS instance to have name **eosfoo** you will see something like this:
+All EOS instance names have to start with *eos* prefix (eosxyz). If you configure your EOS instance to have name **eosfoo** you will see an automatic structure created during MGM startup which looks like this:
 ```
 /eos/
 /eos/foo/
