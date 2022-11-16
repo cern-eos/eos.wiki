@@ -1,71 +1,3 @@
-# Supported Platforms
-
-## EOS for Client+Server
-
-The following platforms are supported to run EOS client and server:
-* CentOS 7
-* CentOS 8
-* CentOS 8 Stream
-* CentOS 9 Stream
-
-### Configure a Repository
-You have to configure a dependency repository and either the tag or commit repository (master branch).
-
-**Dependency Repository for Tag and Commit Releases**
-
-| Platform |  Setup                                                                                                             | 
-|----------|--------------------------------------------------------------------------------------------------------------------|
-| CentOS7  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-7/x86_64/"        |
-| CentOS8  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-8/x86_64/"        |
-| CentOS8 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-8s/x86_64/" |
-| CentOS9 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/" |
-| Fedora 35 | https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/fc-35/                                         |
-| Fedora 36 | https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/fc-36/                                         |
-| Fedora 37 | https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/fc-37/                                         |
-
-**Tag Releases**
-
-| Platform |  Setup                                                                                                          | 
-|----------|-----------------------------------------------------------------------------------------------------------------|
-| CentOS7  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-7/x86_64/"        |
-| CentOS8  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-8/x86_64/"        |
-| CentOS8 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-8s/x86_64/" |
-| CentOS9 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/" |
-
-
-**Commit Releases**
-
-| Platform |  Setup                                                                                                          | 
-|----------|-----------------------------------------------------------------------------------------------------------------|
-| CentOS7  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/commit/el-7/x86_64/"        |
-| CentOS8  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/commit/el-8/x86_64/"        |
-| CentOS8 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/commit/el-8s/x86_64/" |
-| CentOS9 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/commmit/el-9s/x86_64/" |
-| Fedora 35       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-35/ 
-| Fedora 36       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-36/ 
-| Fedora 37       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-37/ 
-
-## EOS for Clients
-The EOS client only (EOS Shell +FUSE filesystem) is additionally available on:
-
-* Mac OSX
-* Fedora/Ubuntu
-
-**Tag Releases**
-
-| Platform |  Setup                                                                                                          | 
-|----------|-----------------------------------------------------------------------------------------------------------------|
-| OSX      | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/osx/                                         |
-| Fedora 35       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-35/                                |
-
-**Commit Releases**
-
-| Platform |  Setup                                                                                                          | 
-|----------|-----------------------------------------------------------------------------------------------------------------|
-| Fedora 36       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-36/                                |
-| Fedora 37       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-37/                                |
-
-
 # Hardware Requirements
 
 ## MGM Node
@@ -131,6 +63,76 @@ Example configuration of a **large FST** for erasure-coding and JBODs:
 
 ``2x AMD EPYC 7302 16-Core Processor, 128 GB RAM (3200 MHz, DDR4), 96x TOSHIBA MG07ACA1 (14TB)``
 
-# Client Installation
 
-# Server Installation
+# Supported Platforms
+
+## EOS for Client+Server
+
+The following platforms are supported to run EOS client and server:
+* CentOS 7
+* CentOS 8
+* CentOS 8 Stream
+* CentOS 9 Stream
+
+### RPM Repository Configuration
+You have to configure a dependency repository and either the tag or commit repository (master branch).
+
+**Dependency Repository for Tag and Commit Releases**
+
+| Platform |  Setup                                                                                                             | 
+|----------|--------------------------------------------------------------------------------------------------------------------|
+| CentOS7  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-7/x86_64/"        |
+| CentOS8  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-8/x86_64/"        |
+| CentOS8 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-8s/x86_64/" |
+| CentOS9 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/" |
+| Fedora 35 | https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/fc-35/                                         |
+| Fedora 36 | https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/fc-36/                                         |
+| Fedora 37 | https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/fc-37/                                         |
+
+**Tag Releases**
+
+| Platform |  Setup                                                                                                          | 
+|----------|-----------------------------------------------------------------------------------------------------------------|
+| CentOS7  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-7/x86_64/"        |
+| CentOS8  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-8/x86_64/"        |
+| CentOS8 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-8s/x86_64/" |
+| CentOS9 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/" |
+
+
+**Commit Releases**
+
+| Platform |  Setup                                                                                                          | 
+|----------|-----------------------------------------------------------------------------------------------------------------|
+| CentOS7  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/commit/el-7/x86_64/"        |
+| CentOS8  |  yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/commit/el-8/x86_64/"        |
+| CentOS8 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/commit/el-8s/x86_64/" |
+| CentOS9 Stream  | yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/commmit/el-9s/x86_64/" |
+| Fedora 35       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-35/ 
+| Fedora 36       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-36/ 
+| Fedora 37       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-37/ 
+
+## EOS for Clients
+The EOS client only (EOS Shell +FUSE filesystem) is additionally available on:
+
+* Mac OSX
+* Fedora/Ubuntu
+
+**Tag Releases**
+
+| Platform |  Setup                                                                                                          | 
+|----------|-----------------------------------------------------------------------------------------------------------------|
+| OSX      | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/osx/                                         |
+| Fedora 35       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-35/                                |
+
+**Commit Releases**
+
+| Platform |  Setup                                                                                                          | 
+|----------|-----------------------------------------------------------------------------------------------------------------|
+| Fedora 36       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-36/                                |
+| Fedora 37       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-37/                                |
+
+## Client RPM Installation
+`yum install eos-client`
+
+## Server RPM Installation
+`yum install eos-server`
