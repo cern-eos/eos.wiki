@@ -31,4 +31,16 @@ The MGM service requires QDB and MQ to be up.
 The FST Service requires MGM, QDB and MQ to be up.
 QDB and MQ service have no dependencies.
 
+# Start `systemd` Services at Boot
+To start EOS services when a machine boots one needs only to enable the corresponding `systemd` service:
+```
+systemctl enable xrootd@quarkdb
+systemctl enable eos@mq
+systemctl enable eos@mgm
+systemctl enable eos@fst
+```
+
+
+
+
  
