@@ -131,8 +131,49 @@ The EOS client only (EOS Shell +FUSE filesystem) is additionally available on:
 | Fedora 36       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-36/                                |
 | Fedora 37       | https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/fc-37/                                |
 
+
 ## Client RPM Installation
 `yum install eos-client`
 
 ## Server RPM Installation
 `yum install eos-server`
+
+# Debian/Ubuntu Installation
+
+The EOS client gets automatically built for recent Ubuntu releases,
+currently "focal" and "jammy"
+
+**NOTE**
+    You need to add the XRootD and EOS repositories to your ``/etc/apt/sources.list``.
+```
+        echo "deb [arch=$(dpkg --print-architecture)] http://storage-ci.web.cern.ch/storage-ci/debian/xrootd/ $(lsb_release -cs) release" | sudo tee -a /etc/apt/sources.list.d/cerneos-client.list > /dev/null
+        echo "deb [arch=$(dpkg --print-architecture)] http://storage-ci.web.cern.ch/storage-ci/debian/eos/citrine/ $(lsb_release -cs) tag" | sudo tee -a /etc/apt/sources.list.d/cerneos-client.list > /dev/null
+```
+
+The above snippet will automatically get "arch" and "release" information for your machine (otherwise, just change arch and distribution name as required).
+
+e.g., for a "amd64" machine with ubuntu "focal" that would be
+```
+        deb [arch=amd64] http://storage-ci.web.cern.ch/storage-ci/debian/xrootd/ focal release
+        deb [arch=amd64] http://storage-ci.web.cern.ch/storage-ci/debian/eos/citrine/ focal tag
+```
+
+**NOTE**
+    Also, to avoid possible conflicts with other releases you might need to version-lock xrootd dependency packages (this will we softened in future releases).
+
+## Client APT Installation 
+
+Once the repository are properly configured, you can simply run
+
+```
+   curl -sL http://storage-ci.web.cern.ch/storage-ci/storageci.key | sudo apt-key add -
+   sudo apt update
+   sudo apt install eos-client eos-fusex
+```
+
+In case EOS access as filesystem is wanted, EOS-FUSEX needs then to be
+configured as per
+https://gitlab.cern.ch/dss/eos/-/blob/master/fusex/README.md
+
+
+
