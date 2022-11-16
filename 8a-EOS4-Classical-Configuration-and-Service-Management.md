@@ -28,7 +28,7 @@ The logical startup order justified by their dependencies should be:
 4. FSTs
 
 The MGM service requires QDB and MQ to be up.
-The FST Service requires QDB and MGM to be up.
+The FST Service requires MGM, QDB and MQ to be up.
 
 
  
