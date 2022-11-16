@@ -2,6 +2,8 @@
 
 The EOS storage system was created for the extreme computing requirements at the Large Hardon Collider (LHC) at CERN. EOS stands for EOS Open Storage and started as a disk-only storage system developed since 2010 at CERN. EOS is deployed as storage service at CERN and in dozens of other installations in the Worldwide LHC Computing GRID community (WLCG), at the Joint Research Centre of the European Commission (JRC [3]) and the Australian Academic and Research Network (AARNet).
 
+<img width="1190" alt="Screenshot 2022-11-16 at 18 57 44" src="https://user-images.githubusercontent.com/2655845/202257356-92592b11-1c81-4837-880b-c151e56795e2.png">
+
 ### EOS Open Storage at CERN
 EOS instances at CERN store more than seven billion files and provide 700 petabytes of disk storage capacity using over 60k hard drives (as of June 2022), matching the exceptional performance of the LHC machine and experiments. 
 
