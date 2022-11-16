@@ -2,8 +2,6 @@
 ## Design
 **EOS** was designed as a file storage system with low-latency access for physics analysis.
 
-<img width="1190" alt="Screenshot 2022-11-16 at 18 57 44" src="https://user-images.githubusercontent.com/2655845/202257356-92592b11-1c81-4837-880b-c151e56795e2.png">
-
 The core file access protocol in EOS is the **XRootD** protocol: it provides additional features when compared to widespread protocols like FTP, NFS or HTTP(S) e.g
 
 * **strong authentication** mechanisms
