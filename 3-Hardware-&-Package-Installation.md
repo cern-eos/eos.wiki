@@ -143,13 +143,13 @@ The EOS client only (EOS Shell +FUSE filesystem) is additionally available on:
 # Debian/Ubuntu Installation
 
 The EOS client gets automatically built for recent Ubuntu releases,
-currently "focal" and "jammy"
+currently **focal** and **jammy**.
 
 **NOTE**
     You need to add the XRootD and EOS repositories to your ``/etc/apt/sources.list``.
 ```
         echo "deb [arch=$(dpkg --print-architecture)] http://storage-ci.web.cern.ch/storage-ci/debian/xrootd/ $(lsb_release -cs) release" | sudo tee -a /etc/apt/sources.list.d/cerneos-client.list > /dev/null
-        echo "deb [arch=$(dpkg --print-architecture)] http://storage-ci.web.cern.ch/storage-ci/debian/eos/citrine/ $(lsb_release -cs) tag" | sudo tee -a /etc/apt/sources.list.d/cerneos-client.list > /dev/null
+        echo "deb [arch=$(dpkg --print-architecture)] http://storage-ci.web.cern.ch/storage-ci/debian/eos/diopside/ $(lsb_release -cs) tag" | sudo tee -a /etc/apt/sources.list.d/cerneos-client.list > /dev/null
 ```
 
 The above snippet will automatically get "arch" and "release" information for your machine (otherwise, just change arch and distribution name as required).
@@ -157,7 +157,7 @@ The above snippet will automatically get "arch" and "release" information for yo
 e.g., for a "amd64" machine with ubuntu "focal" that would be
 ```
         deb [arch=amd64] http://storage-ci.web.cern.ch/storage-ci/debian/xrootd/ focal release
-        deb [arch=amd64] http://storage-ci.web.cern.ch/storage-ci/debian/eos/citrine/ focal tag
+        deb [arch=amd64] http://storage-ci.web.cern.ch/storage-ci/debian/eos/diopside/ focal tag
 ```
 
 **NOTE**
@@ -165,7 +165,7 @@ e.g., for a "amd64" machine with ubuntu "focal" that would be
 
 ## Client APT Installation 
 
-Once the repository are properly configured, you install the Client+FUSE packages:
+Once the repository are properly configured, you install the Client+FUSE packages using `apt`:
 
 ```
    curl -sL http://storage-ci.web.cern.ch/storage-ci/storageci.key | sudo apt-key add -
