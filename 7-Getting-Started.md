@@ -144,12 +144,18 @@ eos file info /eos/dev/test/passwd
 
 ### Read and Write using /eos/ mounts
 
-We can FUSE mount our EOS instance on the same node just doing:
+We can FUSE mount our EOS instance on the same node by just doing:
 ```
 mkdir /eos/
 # put your host.domain name in the command
 eosxd -ofsname=host.domain:/eos/ /eos/
 ```
+
+An alternative to running the *eosxd* executable is to use the FUSE mount type:
+```
+mount -t fuse eosxd -ofsname=host.domain:/eos/ /eos/
+```
+
 Now you can see the mount and the configure space using `df`:
 ```
 df /eos/
