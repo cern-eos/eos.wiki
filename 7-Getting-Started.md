@@ -15,12 +15,12 @@ yum install -y eos-server
 
 ### Unique Instance Shared Secret
 
-Every instance should run with a unique private shared secret.
+Every instance should run with a unique instance-private shared secret.
 This can be easily created using:
 ```
 eos daemon sss recreate
 ```
-The command will create a local file `/etc/eos.keytab` needed for MGM,FST,MQ and /etc/eos/fuse.sss.keytab usefule for clients when doing FUSE mounts using EOS token authentication.
+The command will create a local file `/etc/eos.keytab` storing the instance-specific shared secret needed for MGM,FST,MQ (and additionally a shared secret `/etc/eos/fuse.sss.keytab` useful for clients when doing FUSE mounts in combination with EOS token).
 
 ### Start Services 
 We will startup four services in a manual way to get a better understanding about the procedure and the used configuration.
