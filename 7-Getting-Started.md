@@ -155,6 +155,7 @@ Now you can see the mount and the configure space using `df`:
 df /eos/
 ```
 All the usual shell commands will now also work on the FUSE mount.
+
 **NOTE** Be aware that the default FUSE mount does not map the current uid/gid to the same uid/gid inside EOS. Moreover *root* access is always squashed to uid,gid=99 (nobody). 
 
 In summary on this FUSE mount with default configuration on localhost you will be mapped to user *nobody* inside EOS. If you copy a file on this FUSE mount to `/eos/dev/test/` the file will be owned by `99/99`. 
