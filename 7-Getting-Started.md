@@ -194,7 +194,7 @@ Here is a list of ports used by the various services:
 | MQ (XRootD)    | 1097 |
 | QDB (REDIS)    | 7777  |
 
-If port 1100 is not open, FUSE access still works, but FUSE clients are not displayed as being online and they don't receive callback to inform about meta-data changes.
+If port 1100 is not open, FUSE access still works, but FUSE clients are not displayed as being online and they don't receive callbacks for meta-data changes e.g. changes made on another client are not immediately visible.
 
 
 
