@@ -3,10 +3,10 @@ EOS has two parts of configuration:
 
 * **Internal** configuration - e.g. configuration of filesystems, policies, mappings aso - these are stored using the EOS configuration engine inside EOS itself - any change is immediately active and **never requires a server restart**!
 
-There are two ways to store external configuration. The EOS5 configuration aims to make the configuration more transparent and simpler. 
+There are two methods to store external configuration: the classical EOS4 and the newer EOS5 approach. The EOS5 configuration aims to make the configuration more transparent and simpler using variable substitution for hostnames aso.
 
-* Classical configuration (coming from EOS4)
-* EOS5 configuration
+* EOS4/Classical configuration 
+* EOS5/New configuration
 
 **NOTE**
-EOS5 configuration is not used at CERN in production (for historical reasons).
+EOS5 configuration is not (yet) used in production instances at CERN.
