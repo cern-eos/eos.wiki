@@ -32,8 +32,9 @@ Besides the shell the following native XRootD clients are usable:
 * **XrdCl** - C++ client library
 
 ### Namespace
+The namespace(meta-data service) of EOS5 runs on a single node and is not horizontal scalable. The architecture foresees to have standby nodes, which take over the MGM service if the active node becomes unavailable.
 
-The EOS5 namespace is implemented as an LRU driven in-memory cache with a write-back queue and QuarkDB as external KV store for persistency.  QuarkDB is a high-available transactional KV store using the RAFT consensus algorithm implementing a subset of the REDIS protocol. A default QuarkDB setup consists of three nodes, which elect a leader to serve/store data.
+The namespace is implemented as an LRU driven in-memory cache with a write-back queue and QuarkDB as external KV store for persistency.  QuarkDB is a high-available transactional KV store using the RAFT consensus algorithm implementing a subset of the REDIS protocol. A default QuarkDB setup consists of three nodes, which elect a leader to serve/store data.
 KV data is stored in RocksDB databases on each node. 
 
 ![QuarkDB](https://user-images.githubusercontent.com/2655845/202149850-804193ff-a86d-4920-9a04-4107fa289898.png)
