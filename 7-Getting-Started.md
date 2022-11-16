@@ -180,9 +180,21 @@ All the usual shell commands will now also work on the FUSE mount.
 
 In summary on this FUSE mount with default configuration on localhost you will be mapped to user *nobody* inside EOS. If you copy a file on this FUSE mount to `/eos/dev/test/` the file will be owned by `99/99`. 
 
+### Firewall Configuration for external Access
 
+To make your instance accessible from outside you have to make sure that all the relevant ports are open for incoming traffic.
 
+Here is a list of ports used by the various services:
 
+| Service        | Port |
+|----------------|------|
+| MGM (XRootD)   | 1094 |
+| MGM (FUSE ZMQ) | 1100 |
+| FST (XRootD)   | 1095 |
+| MQ (XRootD)    | 1097 |
+| QDB (REDIS)    | 777  |
+
+If port 1100 is not open, FUSE access still works, but FUSE clients are not displayed as being online and they don't receive callback to inform about meta-data changes.
 
 
 
