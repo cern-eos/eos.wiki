@@ -28,11 +28,15 @@ Besides the shell the following native XRootD clients are usable:
 * **xrd** - filesystem application (listing, deletion ...)
 * **XrdCl** - C++ client library
 
-### EOS5 Namespace
+### Namespace
 
 The EOS5 namespace is implemented as an LRU driven in-memory cache with a write-back queue and QuarkDB as external KV store for persistency.  QuarkDB is a high-available transactional KV store using the RAFT consensus algorithm implementing a subset of the REDIS protocol. A default QuarkDB setup consists of three nodes, which elect a leader to serve/store data.
-KV data is stored in RocksDB databases on each node. Replication from leader to follower(s) is using RAFT journals. The supported data structures are **hashes, sets, strings, leases, multi** and **pubsub**. 
+KV data is stored in RocksDB databases on each node. 
 
 ![QuarkDB](https://user-images.githubusercontent.com/2655845/202149850-804193ff-a86d-4920-9a04-4107fa289898.png)
+
+Replication from leader to follower(s) is using RAFT journals. The supported data structures are **hashes, sets, strings, leases, multi** and **pubsub**. 
+
+
 
 
