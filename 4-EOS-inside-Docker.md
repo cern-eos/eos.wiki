@@ -10,7 +10,7 @@ We provide EOS docker images with all the necessary components installed and rea
 ---
 **NOTE**
 
-Make sure you have docker_ installed and the docker daemon started on your system.
+Make sure you have [docker][https://docs.docker.com/] installed and the docker daemon started on your system.
 ---
 
 ```
@@ -22,47 +22,42 @@ Make sure you have docker_ installed and the docker daemon started on your syste
 Run EOS in docker
 -----------------
 
-Checkout the `eos-docker <https://gitlab.cern.ch/eos/eos-docker>`_ project:
+Checkout the [eos-docker][https://gitlab.cern.ch/eos/eos-docker] project:
 
 ```
-
    git clone https://gitlab.cern.ch/eos/eos-docker.git
    cd eos-docker
-
 ```
 
 To start a small instance with 6 storage servers (**FST**), 1 namespace server (**MGM**), 1 messaging borker (**MQ**), 1 client and 1 Kerberos **KDC** containers ready to use,
-all you have to do is to use the `start_services <https://gitlab.cern.ch/eos/eos-docker/blob/master/scripts/start_services.sh>`_ script.
+all you have to do is to use the [start_services][https://gitlab.cern.ch/eos/eos-docker/blob/master/scripts/start_services.sh] script.
 
 The arguments to provide are the name of the image to use with the **-i** and the number of FST containers (default is 6) with the **-n** flag.
 
 The containers will reside on the same network knowing about each other and are configured to be working out-of-the-box.
 
-You are likely to have the best results with the latest release shown in <https://eos-docs.web.cern.ch/releases.html>.  These instructions assume that it is 4.8.39.
-
-.. code-block:: bash
-
-   scripts/start_services.sh -i gitlab-registry.cern.ch/dss/eos:4.8.39 -n 6
+```
+   scripts/start_services.sh -i gitlab-registry.cern.ch/dss/eos:5.5.1 -n 6
+```
 
 To connect to EOS using the *eos* shell CLI running in the MGM container you can do:
 
-.. code-block:: bash
-
+```
    docker exec -i eos-mgm1 eos
    EOS Console [root://localhost] |/> whoami
    whoami
    Virtual Identity: uid=0 (2,99,3,0) gid=0 (99,4,0) [authz:sss] sudo* host=localhost
+```
 
-.. code-block:: bash
-
+```
    EOS Console [root://localhost] |/> version
    version
    EOS_INSTANCE=eosdockertest
    EOS_SERVER_VERSION=4.8.39 EOS_SERVER_RELEASE=1
    EOS_CLIENT_VERSION=4.8.39 EOS_CLIENT_RELEASE=1
+```
 
-.. code-block:: bash
-
+```
    EOS Console [root://localhost] |/> node ls
    node ls
    ┌──────────┬─────────────────────────────────────┬────────────────┬──────────┬────────────┬──────┬──────────┬────────┬────────┬────────────────┬─────┐
@@ -74,14 +69,14 @@ To connect to EOS using the *eos* shell CLI running in the MGM container you can
     nodesview  eos-fst4.eoscluster.cern.ch:1095      docker-test     online           on    off          0       10      120                2     1 
     nodesview  eos-fst5.eoscluster.cern.ch:1095      docker-test     online           on    off          0       10      120                2     1 
     nodesview  eos-fst6.eoscluster.cern.ch:1095      docker-test     online           on    off          0       10      120                2    
+```
 
 You can mount EOS to the client container using FUSE and KRB5 authentication.
 
-.. code-block:: bash
-
+```
    docker exec -i eos-cli1 env EOS_MGM_URL=root://eos-mgm1.eoscluster.cern.ch eos fuse mount /eos
    docker exec -it eos-cli1 bash
-
+```
    .... trying to create ... /eos
    ===> Mountpoint   : /eos
    ===> Fuse-Options : max_readahead=131072,max_write=4194304,fsname=eos-mgm1.eoscluster.cern.ch,url=root://eos-mgm1.eoscluster.cern.ch//eos/
