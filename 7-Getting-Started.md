@@ -156,7 +156,7 @@ An alternative to running the *eosxd* executable is to use the FUSE mount type:
 mount -t fuse eosxd -ofsname=host.domain:/eos/ /eos/
 ```
 
-Now you can see the mount and the configure space using `df`:
+In either way, you should be able to see the mount and the configured space using `df`:
 ```
 df /eos/
 ```
