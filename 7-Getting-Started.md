@@ -6,3 +6,6 @@ We will start setting up a complete EOS installation on a single physical machin
 
 Grab a machine with CentOS7,8,8/9 Stream. Only the repository setup differs for these platforms.
 
+```
+yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/"
+yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/"
