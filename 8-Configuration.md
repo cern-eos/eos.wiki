@@ -1,3 +1,3 @@
-#Classical Configuration
+# Classical Configuration
 
-#EOS5 Configuration
+# EOS5 Configuration
