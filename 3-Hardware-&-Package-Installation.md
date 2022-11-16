@@ -1,4 +1,5 @@
 # Hardware Requirements
+![cerncc](https://user-images.githubusercontent.com/2655845/202207520-afedf152-dd9b-496f-8fa5-287ba762f653.jpg)
 
 ## MGM Node
 MGM run heavily multithreaded code. It can be run on a single CPU core, we recommend at least 6-8 CPU cores for a production system. The memory consumption is tunable via thread pool settings and the number of cached namespace entries. The absolute minimum is 8 GB, we recommend at least 32 GB. The disk requirements for an MGM node are to store log files and file access reports. The required size depends essentially on the usage pattern of your EOS instance. HDDs are ok, however we experienced in production systems, that it is better to use SSDs since they don't lead to hick-ups and D state processes during log-rotation.
@@ -76,6 +77,7 @@ The following platforms are supported to run EOS client and server:
 
 ### RPM Repository Configuration
 You have to configure a dependency repository and either the tag or commit repository (master branch).
+![rpm](https://user-images.githubusercontent.com/2655845/202207617-9b24916f-fcd8-4368-93be-7c9a46ee2816.jpg)
 
 **Dependency Repository for Tag and Commit Releases**
 
