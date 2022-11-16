@@ -2,9 +2,10 @@
 
 ![docker](https://user-images.githubusercontent.com/2655845/202183056-6007c379-bf9f-47c3-860d-16bd0bf4f8f2.png)
 
-A docker installation is the easiest way to go if you want to try EOS and get up a test instance in short time. 
+A docker installation is an easy way to go if you want to try EOS and get up a test instance in short time. 
 We provide EOS docker images with all the necessary components installed and ready to use.
 
+It is less recommended for a production system.
 
 ## Preparation
 
@@ -35,7 +36,7 @@ The arguments to provide are the name of the image to use with the **-i** and th
 The containers will reside on the same network knowing about each other and are configured to be working out-of-the-box.
 
 ```
-   scripts/start_services.sh -i gitlab-registry.cern.ch/dss/eos:5.5.1 -n 6
+   scripts/start_services.sh -i gitlab-registry.cern.ch/dss/eos:4.8.39 -n 6
 ```
 
 To connect to EOS using the *eos* shell CLI running in the MGM container you can do:
@@ -144,4 +145,4 @@ Example for the latest release
 ### Selfmade images
 
 In case you would like to create a different setup, you are welcome to browse and reuse the provided scripts under
-the [image_scripts][https://gitlab.cern.ch/eos/eos-docker/tree/master/image_scripts] directory to get an idea on how to do it.
+the [image_scripts](https://gitlab.cern.ch/eos/eos-docker/tree/master/image_scripts) directory to get an idea on how to do it.
