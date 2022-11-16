@@ -192,7 +192,7 @@ Here is a list of ports used by the various services:
 | MGM (FUSE ZMQ) | 1100 |
 | FST (XRootD)   | 1095 |
 | MQ (XRootD)    | 1097 |
-| QDB (REDIS)    | 777  |
+| QDB (REDIS)    | 7777  |
 
 If port 1100 is not open, FUSE access still works, but FUSE clients are not displayed as being online and they don't receive callback to inform about meta-data changes.
 
