@@ -26,7 +26,7 @@ eos daemon run fst
 ```
 
 **NOTE**
-Each command prints commands executed during the daemon initialization phase and the XRootD configuration file used. In reality each EOS service is an XRootD server process with dedicated plug-in and configuration.
+Each command prints commands executed during the daemon initialization phase and the XRootD configuration file used. In reality each EOS service is an XRootD server process with dedicated plug-in and configuration. The init phases have been designed to be able to startup a service without doing ANY customized configuration bringing good defaults.
 
 ### Using the CLI
 Your EOS installation is now up and running. We are now starting the CLI to inspect and configure our EOS instance:
