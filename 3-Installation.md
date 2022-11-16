@@ -28,7 +28,7 @@ MGM run heavily multithreaded code. It can be run on a single CPU core, we recom
 
 Example configurations from large CERN deployments:
 
-`Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz (32 core), 386 GB RAM, 1 TB /var partition`
+`Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz (32 core), 386 GB RAM (2933 MHz DDR4), 1 TB /var partition`
 
 ## QDB Node
 
@@ -45,7 +45,7 @@ To save resources you can run MGM and QDB nodes co-located (both daemons on one 
 Example configurations from large CERN deployments:
 
 
-`Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz (32 core), 386 GB RAM, 2x 1.8 TB /var partition (INTEL SSDSC2KB01)`
+`Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz (32 core), 386 GB RAM (2933 MHz DDR4), 2x 1.8 TB /var partition (INTEL SSDSC2KB01)`
 
 
 ## FST Node
