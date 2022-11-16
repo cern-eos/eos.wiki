@@ -108,13 +108,67 @@ eos group ls
 eos fs ls 
 ```
 
-You will notice, that in all this views you either see `active=0` or `offline`. The last step before using our storage setup is to enable the default space:
+You will notice, that in all this views you either see `active=0` or `offline`. 
+
+### Enabling EOS Space
+
+The last step before using our storage setup is to enable the default space:
 
 ```
 eos space set default on
 ```
 
-You can now see everyting as `online` and `active` in the four views.
+You can now see everything as `online` and `active` in the four views.
+
+### Read and Write using CLI
+We can now upload and download our first file to our storage system. We will create a new directory and define a storage policy, to store files as single replica files (one copy):
+```
+eos mkdir /eos/dev/test/
+eos attr set default=replica /eos/dev/test/
+eos attr set sys.forced.nstripes=1 /eos/dev/test/
+eos chmod 777 /eos/dev/test/
+eos cp /etc/passwd /eos/dev/test/
+eos cp /eos/dev/test/passwd /tmp/passwd
+diff /etc/passwd /tmp/passwd
+```
+
+You can list the directory where the file was stored:
+```
+eos ls -l /eos/dev/test/
+```
+and you can find out a lot information about this file e.g. the *adler32* checksum which was configured automatically doing `eos attr set default=replica /eos/dev/test` and the location of our file (on which filesystem the files has been stored):
+
+```
+eos file info /eos/dev/test/passwd
+```
+
+# Read and Write using /eos/ mounts
+
+We can FUSE mount our EOS instance on the same node just doing:
+```
+mkdir /eos/
+# put your host.domain name in the command
+eosxd -ofsname=host.domain:/eos/ /eos/
+```
+Now you can see the mount and the configure space using `df`:
+```
+df /eos/
+```
+All the usual shell commands will now also work on the FUSE mount.
+**NOTE** Be aware that the default FUSE mount does not map the current uid/gid to the same uid/gid inside EOS. Moreover *root* access is always squashed to uid,gid=99 (nobody). 
+
+In summary on this FUSE mount with default configuration on localhost you will be mapped to user *nobody* inside EOS. If you copy a file on this FUSE mount to `/eos/dev/test/` the file will be owned by `99/99`. 
+
+
+
+
+
+
+
+
+
+
+
 
 
 
