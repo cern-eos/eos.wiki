@@ -28,6 +28,8 @@ Checkout the [eos-docker](https://gitlab.cern.ch/eos/eos-docker.git) project:
    cd eos-docker
 ```
 
+
+### Starting EOS in docker
 To start a small instance with 6 storage servers (**FST**), 1 namespace server (**MGM**), 1 messaging borker (**MQ**), 1 client and 1 Kerberos **KDC** containers ready to use,
 all you have to do is to use the [start_services](https://gitlab.cern.ch/eos/eos-docker/blob/master/scripts/start_services.sh) script.
 
