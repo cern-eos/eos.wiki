@@ -1,6 +1,6 @@
 Our recommended way to install a production ready EOS instance is using RPM configuration.
 
-# Get an EOS Instance in 5 minutes using new EOS5 configuration
+# Get an EOS Instance in five minutes using new EOS5 configuration
 
 We will start setting up a complete EOS installation on a single physical machine. Later we will demonstrate the steps to add high-availablity to MGMs/QDBs and how to scale-out FST nodes. All commands have to be issued using the `root` account!
 
@@ -67,4 +67,29 @@ path=/eos/dev/proc/token/
 path=/eos/dev/proc/tracker/
 path=/eos/dev/proc/workflow/
 ```
- 
+If you configure your EOS instance to have name **eosfoo** you will see something like this:
+```
+/eos/
+/eos/foo/
+...
+```
+
+### Adding Storage Space
+Now we want to attach local disk space to our EOS instance. In this example we will register four filesystems to our instance. The filesystems can be on a single or individual partitions. 
+
+```
+# create four directories to be used as seperate EOS filesystems
+for name in 01 02 03 04; do
+  mkdir -p /data/fst/$name; 
+done
+```
+```
+# register all sub-directories under /data/fst as EOS filesystems
+eosfstregister -r /data/fst/ default:4
+```
+The `eosfstregister` command lists all directories under `/data/fst/` and assumes that is has to register 4 filesystem to the *default* space `default:4` (See `eosfstregister -h` for the command syntax).
+
+
+
+
+
