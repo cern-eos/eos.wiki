@@ -13,3 +13,8 @@ The core file access protocol in EOS is the **XRootD** protocol: it provides add
 ## Architecture
 ![Service Architecture](https://user-images.githubusercontent.com/2655845/202146271-5abfdc68-5508-44cc-abdb-b300bf1843eb.png)
 
+EOS is composed of four core services 
+1. MGM - providing a hierarchical namespace and meta-ata access
+2. MQ - providing asynchronous messaging between MGM and FST services
+3. FST - providing file storage service
+4. QDB - providing a high-available KV store to persiste meta-data of the MGM 
