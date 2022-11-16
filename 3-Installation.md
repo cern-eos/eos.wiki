@@ -49,6 +49,36 @@ Example configurations from large CERN deployments:
 
 
 ## FST Node
+Diskspace in EOS is provided via mounted filesystems on FST nodes. The requirements to the mounted filesystem is to have **extended attribute support**! **atime** can be disabled.
+
+### Supported Back-end Filesystems
+Examples of filesystems suitable as storage volumes:
+
+* **XFS** on **JBOD** HDD (physical drive)
+* **XFS** on **RAID** array (hardware or software RAID)
+* **XFS** on **RBD** (virtual drive)
+* **CephFS**, **Lustre**, **GPFS**
+
+**ZFS** is possible, but **not recommended **due to worse random IO performance.
+
+For installations with very few physical nodes, we recommend to use a conventional **RAID6** configuration. 
+
+If there is a sufficient number of nodes available (8), we recommend to use **EOS erasure coding** to provide high-availability and durability of data. 
+
+If you run EOS in an **OpenStack** environment, you might use virtual drives or a distributed filesystem underneath. Be aware, that virtualized setups might show unexpected intrinsic IO bottlenecks (IOPS,Bandwidth).
+
+### Hardware
+For JBOD storage we recommend  1GB of RAM per disk. The memory serves mainly to improve performance using the LINUX buffer cache.
+
+The CPU usage on FST nodes is low, if replication is used. For erasure coding a modern CPU with SIMD extension should be available.
+
+Example configuration of a **small FST** with replication and JBODs:
+
+``Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz, 128 GB RAM (2400 MHz, DDR4), 48x TOSHIBA MG04ACA6(6TB)``
+
+Example configuration of a **large FST** for erasure-coding and JBODs:
+
+``2x AMD EPYC 7302 16-Core Processor, 128 GB RAM (3200 MHz, DDR4), 96x TOSHIBA MG07ACA1 (14TB)``
 
 # Client Installation
 
