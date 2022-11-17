@@ -224,7 +224,7 @@ for port in 1094 1095 1097 1100 7777; do
 done
 ```
 
-# Quick Setup Code Snippet
+# Single Node Quick Setup Code Snippet
 ```
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/"
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/"
@@ -266,6 +266,77 @@ eos chmod 777 /eos/dev/ec-42/
 
 mkdir -p /eos/
 eosxd -ofsname=`hostname -f`:/eos/ /eos/
+
+```
+
+# Three Node Quick Setup Code Snippet
+In a production environment we need to have QDB and MGM service high-available. We will show here, how to configure three co-located QDB+MGM nodes. The three nodes are called in the example `node1.cern.ch` `node2.cern.ch` `node3.cern.ch`. 
+
+```
+# on all three nodes do 
+killall -9 xrootd     # make sure no daemons are running
+rm -rf /var/lib/qdb/  # wipe previous QDB database
+
+yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/"
+yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/"
+yum install -y eos-server eos-quarkdb eos-fusex jemalloc-devel --nogpgcheck
+
+systemctl start firewalld
+for port in 1094 1095 1097 1100 7777; do 
+  firewall-cmd --zone=public --permanent --add-port=$port/tcp
+done
+```
+
+Now edit `/etc/eos/config/qdb/qdb` and change the line in the init section on all machine:
+```
+test -d ${QDB_PATH} || quarkdb-create  .... --nodes ${QDB_NODES}
+```
+to
+```
+test -d ${QDB_PATH} || quarkdb-create  .... --nodes node1.cern.ch:7777,node2.cern.ch:7777,node3.cern.ch:7777
+```
+
+Create new instance sss keys on one node and copy them to the other two nodes:
+```
+# node 1
+eos daemon sss recreate
+# copy to node2,node3
+scp /etc/eos.keytab root@node2:/etc/eos.keytab
+scp /eos/eos/fuse.sss.keytab root@node2:/etc/eos.keytab
+scp /etc/eos.keytab root@node3:/etc/eos.keytab
+scp /eos/eos/fuse.sss.keytab root@node3:/etc/eos.keytab
+```
+
+Now start QDB on all three nodes:
+```
+systemctl start eos5-qdb@qdb
+```
+
+Now you can inspect the RAFT state on all QDBs:
+```
+export REDISCLI_AUTH=`cat /etc/eos.keytab`
+eos daemon config qdb qdb info
+
+1) TERM 1
+ 2) LOG-START 0
+ 3) LOG-SIZE 2
+ 4) LEADER node-1.cern.ch:7777
+ 5) CLUSTER-ID eosdev
+ 6) COMMIT-INDEX 1
+ 7) LAST-APPLIED 1
+ 8) BLOCKED-WRITES 0
+ 9) LAST-STATE-CHANGE 293 (4 minutes, 53 seconds)
+10) ----------
+11) MYSELF node-2.cern.ch:7777
+12) VERSION 5.1..5.1.3
+13) STATUS FOLLOWER
+14) NODE-HEALTH GREEN
+15) JOURNAL-FSYNC-POLICY sync-important-updates
+16) ----------
+17) MEMBERSHIP-EPOCH 0
+18) NODES node-1.cern.ch:7777,node-2.cern.ch:7777,node-3.cern.ch:7777
+19) OBSERVERS 
+20) QUORUM-SIZE 2
 
 ```
 
