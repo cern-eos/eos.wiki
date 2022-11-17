@@ -25,6 +25,12 @@ The command will create a local file `/etc/eos.keytab` storing the instance-spec
 ### Start Services 
 We will startup four services in a manual way to get a better understanding about the procedure and the used configuration.
 
+To shorten the setup we disable the firewall for the moment. The ports to open in the firewall are explained later.
+
+```
+systemctl stop firewalld
+```
+
 **NOTE**
 After each `daemon run` the shell should hang with the daemon in foreground. If the startup fails, the process will exit. If the startup is successfull use `Control-Z `and type `bg` to put the process in the background and continue with the next service until all four have been started.
 ```
@@ -114,7 +120,7 @@ We do now one additional step. By default EOS will place each filesystem from th
 To write a file EOS selects a group and tries place the file into a single group. If you want now to write files with two replicas you have to have at least 2 filesystems per group, if you want to use erasure coding e.g. RAID6, you would need to have 6 filesystems per group. Therefore we now move all disks into the `default.0` group (disk 1 is already in group `default.0`):
 
 ```
-for name in 2 3 4 5 6; do eos fs mv —force $name default.0; done
+for name in 2 3 4 5 6; do eos fs mv --force $name default.0; done
 ```
 
 ### Exploring EOS Views
@@ -211,11 +217,20 @@ Here is a list of ports used by the various services:
 
 If port 1100 is not open, FUSE access still works, but FUSE clients are not displayed as being online and they don't receive callbacks for meta-data changes e.g. changes made on another client are not immediately visible.
 
+```
+systemctl start firewalld
+for port in 1094 1095 1097 1100 7777; do 
+  firewall-cmd --zone=public --permanent --add-port=$port/tcp
+done
+```
+
 # Quick Setup Code Snippet
 ```
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/"
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/"
 yum install -y eos-server eos-quarkdb eos-fusex jemalloc-devel --nogpgcheck
+
+systemctl stop firewalld
 
 eos daemon sss recreate
 
@@ -229,9 +244,11 @@ for name in 01 02 03 04 05 06; do
   chown daemon:daemon /data/fst/$name
 done
 
+eos space define default
+
 eosfstregister -r localhost /data/fst/ default:6
 
-for name in 2 3 4 5 6; do eos fs mv —force $name default.0; done
+for name in 2 3 4 5 6; do eos fs mv --force $name default.0; done
 
 eos space set default on 
 
