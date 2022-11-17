@@ -230,7 +230,10 @@ yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/dio
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/"
 yum install -y eos-server eos-quarkdb eos-fusex jemalloc-devel --nogpgcheck
 
-systemctl stop firewalld
+systemctl start firewalld
+for port in 1094 1095 1097 1100 7777; do 
+  firewall-cmd --zone=public --permanent --add-port=$port/tcp
+done
 
 eos daemon sss recreate
 
@@ -261,6 +264,7 @@ eos chmod 777 /eos/dev/ec-42/
 
 mkdir -p /eos/
 eosxd -ofsname=`hostname -f`:/eos/ /eos/
+
 ```
 
 
