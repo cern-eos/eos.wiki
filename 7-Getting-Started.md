@@ -242,6 +242,8 @@ eos daemon run qdb &
 eos daemon run mgm &
 eos daemon run fst &
 
+sleep 30
+
 for name in 01 02 03 04 05 06; do
   mkdir -p /data/fst/$name; 
   chown daemon:daemon /data/fst/$name
