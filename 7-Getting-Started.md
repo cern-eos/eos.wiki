@@ -206,7 +206,7 @@ Here is a list of ports used by the various services:
 If port 1100 is not open, FUSE access still works, but FUSE clients are not displayed as being online and they don't receive callbacks for meta-data changes e.g. changes made on another client are not immediately visible.
 
 # Quick Setup Code Snippet
-``
+```
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/"
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/"
 yum install -y eos-server
@@ -237,8 +237,7 @@ eos chmod 777 /eos/dev/rep-2/
 eos chmod 777 /eos/dev/ec-42/
 
 eosxd -ofsname=`hostname -f`:/eos/ /eos/
-
-
+```
 
 
 
