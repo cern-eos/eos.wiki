@@ -89,7 +89,13 @@ All EOS instance names have to start with *eos* prefix (eosxyz). If you configur
 ```
 
 ### Adding Storage Space
-Now we want to attach local disk space to our EOS instance. In this example we will register six filesystems to our instance. The filesystems can be on a single or individual partitions. 
+The first thing we do is to create the `default` space, which will host all our filesystems:
+
+```
+eos space define default
+```
+
+Now we want to attach local disk space to our EOS instance into the `default` space . In this example we will register six filesystems to our instance. The filesystems can be on a single or individual partitions. 
 
 ```
 # create four directories to be used as separate EOS filesystems and own them with the `daemon` account
