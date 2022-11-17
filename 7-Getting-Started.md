@@ -1,6 +1,6 @@
 Our recommended way to install a production ready EOS instance is using RPM configuration.
 
-# EOS up in 5 minutes
+# EOS up in few minutes
 
 We will start setting up a complete EOS installation on a single physical machine using the EOS5 configuration method. Later we will demonstrate the steps to add high-availablity to MGMs/QDBs and how to scale-out FST nodes. All commands have to be issued using the `root` account!
 
@@ -320,7 +320,7 @@ eos daemon config qdb qdb info
 1) TERM 1
  2) LOG-START 0
  3) LOG-SIZE 2
- 4) LEADER node-1.cern.ch:7777
+ 4) LEADER node2.cern.ch:7777
  5) CLUSTER-ID eosdev
  6) COMMIT-INDEX 1
  7) LAST-APPLIED 1
@@ -329,21 +329,63 @@ eos daemon config qdb qdb info
 10) ----------
 11) MYSELF node-2.cern.ch:7777
 12) VERSION 5.1..5.1.3
-13) STATUS FOLLOWER
+13) STATUS LEADER
 14) NODE-HEALTH GREEN
 15) JOURNAL-FSYNC-POLICY sync-important-updates
 16) ----------
 17) MEMBERSHIP-EPOCH 0
-18) NODES node-1.cern.ch:7777,node-2.cern.ch:7777,node-3.cern.ch:7777
+18) NODES node1.cern.ch:7777,node2.cern.ch:7777,node3.cern.ch:7777
 19) OBSERVERS 
 20) QUORUM-SIZE 2
 
 ```
 
+Here you see that the current LEADER is node2.cern.ch.  If you want to force that node1.cern.ch becomes a leader you can type on node1:
+```
+[root@node1 ] eos daemon config qdb qdb coup
+```
+and verify using 
+```
+eos daemon config qdb qdb info
+```
+who the new LEADER is.
 
+Now we start `mq` and `mgm` on all three nodes:
+```
+[root@node-1] systemctl start eos5-mgm@mgm
+[root@node-2] systemctl start eos5-mgm@mgm
+[root@node-3] systemctl start eos5-mgm@mgm
+```
+You can connect to the MGM on each node. 
+```
+[root@node1] eos ns | grep Replication
+ALL      Replication                      is_master=true master_id=node1.cern.ch:1094
+[root@node2] eos ns | grep Replication
+ALL      Replication                      is_master=false master_id=node1.cern.ch:1094
+[root@node2] eos ns | grep Replication
+ALL      Replication                      is_master=false master_id=node1.cern.ch:1094
+```
 
+The three MGMs use a lease mechanism to acquire the active role. If you want to push manually the active role from `node1` to `node2`, you do:
+```
+[root@node1 ] eos ns master node2.cern.ch
+```
+When the default lease time expired, the master should change:
 
+```
+[root@node1] eos ns | grep Replication
+ALL      Replication                      is_master=false master_id=node1.cern.ch:1094
+[root@node2] eos ns | grep Replication
+ALL      Replication                      is_master=true master_id=node1.cern.ch:1094
+[root@node2] eos ns | grep Replication
+ALL      Replication                      is_master=false master_id=node1.cern.ch:1094
+```
 
+**NOTE**
+Sometimes you might observe changes of the master under heavy load. If this happens too frequently you can increase the lease time modifying the `sysconfig` variable of the mgm daemon e.g. to set other 120s lease time (instead of default 60s) you define:
+```
+EOS_QDB_MASTER_LEASE_MS="120000"
+```
 
 
 
