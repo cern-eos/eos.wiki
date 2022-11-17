@@ -89,20 +89,27 @@ All EOS instance names have to start with *eos* prefix (eosxyz). If you configur
 ```
 
 ### Adding Storage Space
-Now we want to attach local disk space to our EOS instance. In this example we will register four filesystems to our instance. The filesystems can be on a single or individual partitions. 
+Now we want to attach local disk space to our EOS instance. In this example we will register six filesystems to our instance. The filesystems can be on a single or individual partitions. 
 
 ```
 # create four directories to be used as separate EOS filesystems and own them with the `daemon` account
-for name in 01 02 03 04; do
+for name in 01 02 03 04 05 06; do
   mkdir -p /data/fst/$name; 
   chown daemon:daemon /data/fst/$name
 done
 ```
 ```
 # register all sub-directories under /data/fst as EOS filesystems
-eosfstregister -r /data/fst/ default:4
+eosfstregister -r /data/fst/ default:6
 ```
-The `eosfstregister` command lists all directories under `/data/fst/` and assumes that is has to register 4 filesystem to the *default* space indicated by the parameter `default:4` (See `eosfstregister -h` for the command syntax). Before filesystems are usable, they have to be owned by the `daemon` account. 
+The `eosfstregister` command lists all directories under `/data/fst/` and assumes that is has to register 6 filesystem to the *default* space indicated by the parameter `default:6` (See `eosfstregister -h` for the command syntax). Before filesystems are usable, they have to be owned by the `daemon` account. 
+
+We do now one additional step. By default EOS will place each filesystem from the same node to a separate placement group, so it will create 6 scheduling groups `default.0`, `default.1` ... `default.6` and place filesystem 1 in `default.0`, 2 into `default.1` aso ...
+To write a file EOS selects a group and tries place the file into a single group. If you want now to write files with two replicas you have to have at least 2 filesystems per group, if you want to use erasure coding e.g. RAID6, you would need to have 6 filesystems per group. Therefore we now move all disks into the `default.0` group (disk 1 is already in group `default.0`):
+
+```
+for name in 2 3 4 5 6; do eos fs mv —force $name default.0; done
+```
 
 ### Exploring EOS Views
 Now you are ready to check-out the four views EOS provides:
