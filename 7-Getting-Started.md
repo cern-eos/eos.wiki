@@ -111,7 +111,7 @@ eos space ls
 ```
 
 ```
-eos node ls
+eos node ls 
 ```
 
 ```
@@ -122,7 +122,8 @@ eos group ls
 eos fs ls 
 ```
 
-You will notice, that in all this views you either see `active=0` or `offline`. 
+All this commands take several additional output options to provide more information e.g. `eos space ls -l` or `eos space ls --io` ...
+You will notice, that in all this views you either see `active=0` or `offline`.  This is because we have registered filesystems, but we didn't enable them yet.
 
 ### Enabling EOS Space
 
@@ -131,8 +132,9 @@ The last step before using our storage setup is to enable the default space:
 ```
 eos space set default on
 ```
+Enabling the space means to enable all nodes, groups and filesystems in that space.
 
-You can now see everything as `online` and `active` in the four views.
+Now you can now see everything as `online` and `active` in the four views.
 
 ### Read and Write using CLI
 We can now upload and download our first file to our storage system. We will create a new directory and define a storage policy, to store files as single replica files (one copy):
