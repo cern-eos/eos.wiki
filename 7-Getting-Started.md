@@ -10,7 +10,7 @@ Grab a machine with CentOS7,8,8/9 Stream. Only the repository setup differs for 
 ```
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/"
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/"
-yum install -y eos-server
+yum install -y eos-server --nogpgcheck
 ```
 
 ### Unique Instance Shared Secret
@@ -209,7 +209,7 @@ If port 1100 is not open, FUSE access still works, but FUSE clients are not disp
 ```
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside/tag/testing/el-9s/x86_64/"
 yum-config-manager --add-repo "https://storage-ci.web.cern.ch/storage-ci/eos/diopside-depend/el-9s/x86_64/"
-yum install -y eos-server
+yum install -y eos-server --nogpgcheck
 
 eos daemon sss recreate
 
