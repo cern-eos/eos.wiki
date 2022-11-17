@@ -181,7 +181,7 @@ eos file info /eos/dev/test/passwd
 
 We can FUSE mount our EOS instance on the same node by just doing:
 ```
-mkdir /eos/
+mkdir -p /eos/
 # put your host.domain name in the command
 eosxd -ofsname=host.domain:/eos/ /eos/
 ```
@@ -259,6 +259,7 @@ eos attr set default=raid6 /eos/dev/ec-42/
 eos chmod 777 /eos/dev/rep-2/             
 eos chmod 777 /eos/dev/ec-42/
 
+mkdir -p /eos/
 eosxd -ofsname=`hostname -f`:/eos/ /eos/
 ```
 
