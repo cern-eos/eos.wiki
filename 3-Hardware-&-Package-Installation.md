@@ -22,7 +22,7 @@ To run backups and keep journals ideally plan 1GB per 1M entries. The memory foo
 |             | CPU      | MEMORY | DISK       |
 |-------------|----------|--------|------------|
 | Minimum     | 1 core   | 8 GB   | 0.1-0.2  GB/Million  |
-| Performance | 4 core  | DB size | 1 GB/Million |
+| Performance | 4 core  | DB size | 0.1-0.2  GB/Million |
 
 To save resources you can run MGM and QDB nodes co-located (both daemons on one node) taking into account the disk and memory requirements of both daemons.
 
