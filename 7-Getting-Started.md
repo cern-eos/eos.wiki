@@ -287,13 +287,13 @@ for port in 1094 1095 1097 1100 7777; do
 done
 ```
 
-Now edit `/etc/eos/config/qdb/qdb` and change the line in the init section on all machine:
+Now edit `/etc/eos/config/qdb/qdb` and change the variable definition with your QDB nodes:
 ```
-test -d ${QDB_PATH} || quarkdb-create  .... --nodes ${QDB_NODES}
+QDB_NODES=${QDB_HOST}:${QDB_PORT}
 ```
 to
 ```
-test -d ${QDB_PATH} || quarkdb-create  .... --nodes node1.cern.ch:7777,node2.cern.ch:7777,node3.cern.ch:7777
+QDB_NODES=node1.cern.ch:7777,node2.cern.ch:7777,node3.cern.ch:7777
 ```
 
 Create new instance sss keys on one node and copy them to the other two nodes:
