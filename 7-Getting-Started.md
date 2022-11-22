@@ -395,6 +395,7 @@ eos daemon config qdb qdb backup
 ```
 
 ### Enable http access with a configuration module
+This will configure your instance to provide http(s) access.
 ```
 echo "http" >> /etc/eos/config/mgm/mgm.modules
 eos daemon module-init mgm
@@ -402,13 +403,15 @@ systemctl restart eos5-mgm@mgm
 ```
 
 ### Enable alice configuraiton/access with a configuration module
+This will configure your instance to become an ALICE SE with all required settings and namespace setup.
 ```
-echo "http" >> /etc/eos/config/mgm/mgm.modules
+echo "alice" >> /etc/eos/config/mgm/mgm.modules
 eos daemon module-init mgm
 systemctl restart eos5-mgm@mgm
 ```
 
 ### Add Kerberos token authentication to your instance with a configuration module
+This will add kerberos5 authentication to your instance.
 ```
 echo "krb5" >> /etc/eos/config/mgm/mgm.modules
 eos daemon module-init mgm
@@ -416,6 +419,7 @@ systemctl restart eos5-mgm@mgm
 ```
  
 ### Add GSI proxy authentication to your instance with a configuration module
+This will enable GSI authentication with certificates and proxies on your instance.
 ```
 echo "gsi" >> /etc/eos/config/mgm/mgm.modules
 eos daemon module-init mgm
