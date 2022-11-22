@@ -387,6 +387,37 @@ Sometimes you might observe changes of the master under heavy load. If this happ
 EOS_QDB_MASTER_LEASE_MS="120000"
 ```
 
+## With next 5.1.5 Release
+### Backup your QDB database
+```
+eos daemon config qdb qdb backup
+```
 
+### Enable http access with a configuration module
+```
+echo "http" >> /etc/eos/config/mgm/mgm.modules
+eos daemon module-init mgm
+systemctl restart eos5-mgm@mgm
+```
 
+### Enable alice configuraiton/access with a configuration module
+```
+echo "http" >> /etc/eos/config/mgm/mgm.modules
+eos daemon module-init mgm
+systemctl restart eos5-mgm@mgm
+```
+
+### Add Kerberos token authentication to your instance with a configuration module
+```
+echo "krb5" >> /etc/eos/config/mgm/mgm.modules
+eos daemon module-init mgm
+systemctl restart eos5-mgm@mgm
+```
+ 
+### Add GSI proxy authentication to your instance with a configuration module
+```
+echo "gsi" >> /etc/eos/config/mgm/mgm.modules
+eos daemon module-init mgm
+systemctl restart eos5-mgm@mgm
+```
 
