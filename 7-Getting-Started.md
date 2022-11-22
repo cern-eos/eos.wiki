@@ -402,7 +402,7 @@ eos daemon module-init mgm
 systemctl restart eos5-mgm@mgm
 ```
 
-### Enable alice configuraiton/access with a configuration module
+### Enable alice configuration/access with a configuration module
 This will configure your instance to become an ALICE SE with all required settings and namespace setup.
 ```
 echo "alice" >> /etc/eos/config/mgm/mgm.modules
