@@ -17,7 +17,7 @@ Example configurations from large CERN deployments:
 ## QDB Node
 
 QDB nodes run RocksDB as a KV store. A QDB node requires IOPS for a cold start, so it should be deployed using SSDs/NVMEs. A rule of thumb is to calculate 0.1-0.2 GB of space per 1M namespace entries e.g. a namespace with up to 1 Billion entries should have 100-200GB of disk space.
-To run backups and keep journals ideally plan 1GB per 1M entries. The memory footprint of the QDB daemon is tiny. RAM on a QDB node is useful to cache RocksDB files (RAFT journals) in the buffer cache. Ideally you have as much memory as the maximum expected volume of QDB. 
+To run backups there is not much extra space needed. The memory footprint of the QDB daemon is tiny. RAM on a QDB node is useful to cache RocksDB files (RAFT journals) in the buffer cache. Ideally you have as much memory as the maximum expected volume of QDB. 
 
 |             | CPU      | MEMORY | DISK       |
 |-------------|----------|--------|------------|
@@ -43,7 +43,7 @@ Examples of filesystems suitable as storage volumes:
 * **XFS** on **RBD** (virtual drive)
 * **CephFS**, **Lustre**, **GPFS**
 
-**ZFS** is possible, but **not recommended **due to worse random IO performance.
+**ZFS** is possible, but **not recommended** due to worse random IO performance.
 
 For installations with very few physical nodes, we recommend to use a conventional **RAID6** configuration. 
 
