@@ -355,6 +355,9 @@ Now we start `mq` and `mgm` on all three nodes:
 [root@node-1] systemctl start eos5-mgm@mgm
 [root@node-2] systemctl start eos5-mgm@mgm
 [root@node-3] systemctl start eos5-mgm@mgm
+[root@node-1] systemctl start eos5-mq@mq
+[root@node-2] systemctl start eos5-mq@mq
+[root@node-3] systemctl start eos5-mq@mq
 ```
 You can connect to the MGM on each node. 
 ```
