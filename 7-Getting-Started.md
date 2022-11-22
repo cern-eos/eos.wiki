@@ -4,7 +4,7 @@ Our recommended way to install a production ready EOS instance is using RPM conf
 
 We will start setting up a complete EOS installation on a single physical machine using the EOS5 configuration method. Later we will demonstrate the steps to add high-availablity to MGMs/QDBs and how to scale-out FST nodes. All commands have to be issued using the `root` account!
 
-Grab a machine with CentOS7,8,8/9 Stream. Only the repository setup differs for these platforms (shown is the CentOS9 Stream installation):
+Grab a machine with CentOS7,8,8/9 Stream. Only the repository setup differs for these platforms (shown is the CentOS9 Stream installation, just replace 9s with 7,8 or 8s in the URLs in case):
 
 ### Installation
 ```
