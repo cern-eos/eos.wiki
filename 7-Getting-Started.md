@@ -391,7 +391,7 @@ EOS_QDB_MASTER_LEASE_MS="120000"
 ```
 
 # Add features using Configuration modules
-## With next 5.1.5 Release
+## With 5.2 Release
 ### Backup your QDB database
 ```
 eos daemon config qdb qdb backup
