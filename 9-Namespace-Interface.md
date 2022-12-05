@@ -50,43 +50,9 @@ ALL      fsck info                        pool=fsck           min=2   max=20   s
 ALL      converter info                   pool=converter      min=8   max=100  size=8    queue_sz=0
 ALL      balancer info                    space=default
 # ------------------------------------------------------------------------------------
-ALL      Replication                      is_master=true master_id=engine.dyndns.cern.ch:1094
-# ------------------------------------------------------------------------------------
-ALL      files created since boot         6
-ALL      container created since boot     0
-# ------------------------------------------------------------------------------------
-ALL      current file id                  22
-ALL      current container id             322347
-# ------------------------------------------------------------------------------------
-ALL      eosxd caps                       0 c: 0 cc: 0 cic: 0 ic: 0
-ALL      eosxd clients                    1
-ALL      eosxd active clients             0
-ALL      eosxd locked clients             0
-# ------------------------------------------------------------------------------------
-ALL      File cache max num               40000000
-ALL      File cache occupancy             13
-ALL      In-flight FileMD                 0
-ALL      Container cache max num          5000000
-ALL      Container cache occupancy        16
-ALL      In-flight ContainerMD            0
-# ------------------------------------------------------------------------------------
-ALL      eosViewRWMutex peak-latency      0ms (last) 0ms (1 min) 0ms (2 min) 0ms (5 min)
-# ------------------------------------------------------------------------------------
-ALL      QClient overall RTT              0ms (min)  0ms (avg)  18ms (max)  
-ALL      QClient recent peak RTT          1ms (1 min) 1ms (2 min) 1ms (5 min)
-# ------------------------------------------------------------------------------------
-ALL      memory virtual                   3.75 GB
-ALL      memory resident                  195.15 MB
-ALL      memory share                     48.03 MB
-ALL      memory growths                   1.48 GB
-ALL      threads                          379
-ALL      fds                              428
-ALL      uptime                           59205
-# ------------------------------------------------------------------------------------
-ALL      drain info                       pool=drain          min=10  max=100  size=10   queue_sz=0
-ALL      fsck info                        pool=fsck           min=2   max=20   size=2    queue_sz=0
-ALL      converter info                   pool=converter      min=8   max=100  size=8    queue_sz=0
-ALL      balancer info                    space=default
+ALL      tracker info                     tracker=balance size=413
+ALL      tracker info                     tracker=convert size=0
+ALL      tracker info                     tracker=drain size=22
 # ------------------------------------------------------------------------------------
 ```
 
@@ -195,3 +161,62 @@ eos ns cache drop-single-file <fileid>
 eos ns cache drop-single-container <containerid>
 ```
 
+## Latency Sections
+
+```
+# ------------------------------------------------------------------------------------
+ALL      eosViewRWMutex peak-latency      0ms (last) 0ms (1 min) 0ms (2 min) 0ms (5 min)
+# ------------------------------------------------------------------------------------
+ALL      QClient overall RTT              0ms (min)  0ms (avg)  18ms (max)  
+ALL      QClient recent peak RTT          1ms (1 min) 1ms (2 min) 1ms (5 min)
+# ------------------------------------------------------------------------------------
+```
+### Namespace Peak Latency
+The `eosViewRWMutex peak-latency` values measure the maximum lead time to obtain a write lock on the namespace. The values show the current measurement and the maximum in the last 1,2 or 5 minutes. The value should be most of the time `0ms` but can fluctuate for few hundred milliseconds.
+
+### QClient overall RTT
+This sections shows the measurement of the round-trip time for QuarkDB operations with the minimum, average and maximum values.
+For normal operation the average time should be `0ms`, but the maximum value can exceed a second in certain circumstances.
+
+### Qclient recent peak RTT
+This sections shows the maximum value (peak) for a 1,2 and 5 minutes window in the past. 
+
+## Resource Section
+This section shows the current usage of memory by the MGM process, the growth of the memory since startup, the number of threads currently used by the MGM, the number of open filedescriptors and the uptime of the MGM process in seconds. 
+
+```
+# ------------------------------------------------------------------------------------
+ALL      memory virtual                   3.75 GB
+ALL      memory resident                  195.15 MB
+ALL      memory share                     48.03 MB
+ALL      memory growths                   1.48 GB
+ALL      threads                          379
+ALL      fds                              428
+ALL      uptime                           59205
+# ------------------------------------------------------------------------------------
+
+In general the number of threads should be few hundred. If the number of threads reaches the maximum setting for the thread-pool (default is 4k threads), this points to a contention or lock problem in the MGM. 
+
+## Service Section
+
+The service section shows the thread-pool settings for the `drain`, `fsck` and `converter` engines and the number of entries in their queues `queue_sz`. 
+```
+# ------------------------------------------------------------------------------------
+ALL      drain info                       pool=drain          min=10  max=100  size=10   queue_sz=0
+ALL      fsck info                        pool=fsck           min=2   max=20   size=2    queue_sz=0
+ALL      converter info                   pool=converter      min=8   max=100  size=8    queue_sz=0
+ALL      balancer info                    space=default
+# ------------------------------------------------------------------------------------
+```
+
+## Tracker Section
+
+Whenever a file is processed by the balancer, conversion or draining engine, it is added to the file tracker for the given engine. This mechanism serves to avoid processing the same file concurrently within these engines. 
+
+```
+# ------------------------------------------------------------------------------------
+ALL      tracker info                     tracker=balance size=413
+ALL      tracker info                     tracker=convert size=0
+ALL      tracker info                     tracker=drain size=22
+# ------------------------------------------------------------------------------------
+```
