@@ -194,6 +194,7 @@ ALL      threads                          379
 ALL      fds                              428
 ALL      uptime                           59205
 # ------------------------------------------------------------------------------------
+```
 
 In general the number of threads should be few hundred. If the number of threads reaches the maximum setting for the thread-pool (default is 4k threads), this points to a contention or lock problem in the MGM. 
 
