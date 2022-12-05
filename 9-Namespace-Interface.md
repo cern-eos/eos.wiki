@@ -12,7 +12,7 @@ ALL      Directories                      66637
 ALL      Total boot time                  0 s
 ALL      Contention                       write: 0.00 % read:0.00 %
 # ------------------------------------------------------------------------------------
-ALL      Replication                      is_master=true master_id=engine.dyndns.cern.ch:1094
+ALL      Replication                      is_master=true master_id=mgm.cern.ch:1094
 # ------------------------------------------------------------------------------------
 ALL      files created since boot         6
 ALL      container created since boot     0
@@ -50,7 +50,6 @@ ALL      fsck info                        pool=fsck           min=2   max=20   s
 ALL      converter info                   pool=converter      min=8   max=100  size=8    queue_sz=0
 ALL      balancer info                    space=default
 # ------------------------------------------------------------------------------------
-
 ALL      Replication                      is_master=true master_id=engine.dyndns.cern.ch:1094
 # ------------------------------------------------------------------------------------
 ALL      files created since boot         6
@@ -113,6 +112,42 @@ Total boot time is the total time to get the namespace into operational state (0
 ### Contention
 Contention expresses the ratio between wait time to obtain the namespace lock for `read` or `write` and the usage time of the namespace lock for `read` or `write` in percent. 100% means, that the average wait time to obtain a mutex is identical to the average time it is used afterwards.  
 
+```
+# ------------------------------------------------------------------------------------
+ALL      Replication                      is_master=true master_id=mgm.cern.ch:1094
+# ------------------------------------------------------------------------------------
+```
+This fields describe if this MGM is currently the master `is_master=true` and output the URL of the currently active MGM node `master_id=mgm.cern.ch:1094`
 
+```
+# ------------------------------------------------------------------------------------
+ALL      files created since boot         6
+ALL      container created since boot     0
+# ------------------------------------------------------------------------------------
+ALL      current file id                  22
+ALL      current container id             322347
+# ------------------------------------------------------------------------------------
+```
+These fields are self-explaining: number of files and container (directories) created since the MGM started up. The current IDs are the internal IDs for the next created file/directory. With every creation these number is incremented. IDs are never re-used!
 
- 
+```
+# ------------------------------------------------------------------------------------
+ALL      eosxd caps                       0 c: 0 cc: 0 cic: 0 ic: 0
+ALL      eosxd clients                    1
+ALL      eosxd active clients             0
+ALL      eosxd locked clients             0
+# ------------------------------------------------------------------------------------
+```
+These section describes the situation of FUSE client access. 
+### eosxd caps
+The first line `eosxd caps` is low-level information, which you can ignore in most cases. A `cap` is a per-inode subscription to receive callbacks for remote changes. E.g. if client A appends to file X and client B is using the same file, it needs to receive an update about the changes on file X. The first number (0) is the total number of indodes have currently a subscription. The `c` field is the size of the lookup table to find all caps for a given client (this should be equivalent to the number of clients having any `cap`). The `cic` field is the size of the lookup table to find all inodes with a `cap` for a given client (this should be equivalent to the number of clients having any `cap`). The `ic` field is the size of the lookup table from `inode` to `cap` (this should be equivalent to the number of inodes having a `cap`). 
+
+### eosxd clients
+This is the total number of FUSE clients, which are currently connected to this MGM.
+
+### eosxd active clients
+This is the total number of FUSE clients, which were active during the last 5 minutes.
+
+### eosxd locked clients
+This is the total number of FUSE clients, which have any operation which is pending more than 5 minutes. Normally this can indicate either that an access for a given user is stalled, IO is blocked for a given file or a client is dead-locked due to a bug.
+
