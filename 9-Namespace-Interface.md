@@ -90,7 +90,9 @@ ALL      balancer info                    space=default
 # ------------------------------------------------------------------------------------
 ```
 
-We will now discuss every section and their meaning:
+We will now discuss every section and their meaning.
+
+## Main Section
 ```
 # ------------------------------------------------------------------------------------
 ALL      Files                            100000 [booted] (0s)
@@ -112,6 +114,7 @@ Total boot time is the total time to get the namespace into operational state (0
 ### Contention
 Contention expresses the ratio between wait time to obtain the namespace lock for `read` or `write` and the usage time of the namespace lock for `read` or `write` in percent. 100% means, that the average wait time to obtain a mutex is identical to the average time it is used afterwards.  
 
+## Replication Section
 ```
 # ------------------------------------------------------------------------------------
 ALL      Replication                      is_master=true master_id=mgm.cern.ch:1094
@@ -119,6 +122,7 @@ ALL      Replication                      is_master=true master_id=mgm.cern.ch:1
 ```
 This fields describe if this MGM is currently the master `is_master=true` and output the URL of the currently active MGM node `master_id=mgm.cern.ch:1094`
 
+## Creation Section
 ```
 # ------------------------------------------------------------------------------------
 ALL      files created since boot         6
@@ -130,6 +134,8 @@ ALL      current container id             322347
 ```
 These fields are self-explaining: number of files and container (directories) created since the MGM started up. The current IDs are the internal IDs for the next created file/directory. With every creation these number is incremented. IDs are never re-used!
 
+
+## FUSE section
 ```
 # ------------------------------------------------------------------------------------
 ALL      eosxd caps                       0 c: 0 cc: 0 cic: 0 ic: 0
@@ -150,4 +156,42 @@ This is the total number of FUSE clients, which were active during the last 5 mi
 
 ### eosxd locked clients
 This is the total number of FUSE clients, which have any operation which is pending more than 5 minutes. Normally this can indicate either that an access for a given user is stalled, IO is blocked for a given file or a client is dead-locked due to a bug.
+
+## Cache Section
+```
+# ------------------------------------------------------------------------------------
+ALL      File cache max num               40000000
+ALL      File cache occupancy             13
+ALL      In-flight FileMD                 0
+ALL      Container cache max num          5000000
+ALL      Container cache occupancy        16
+ALL      In-flight ContainerMD            0
+# ------------------------------------------------------------------------------------
+```
+
+The cache section shows the current setting for the maximum number of files and container (directories) in the cache `File cache max num` (number of files) + `Container cache max num` (number of directories) and the current filling of the cache `File cache occupancy` (number of files in the cache) and `Container cache occupancy` (number of directories in the cache).
+
+### Changing the Cache Size
+The maximum number of files/container can be modified using:
+```
+eos ns cache set -f 100000000 # set the file cache size
+eos ns cache set -d 10000000  # set the container cache size
+```
+
+### Dropping Caches
+The caches can be dropped using:
+```
+eos ns cache drop -f # drop the file cache
+eos ns cache drop -d # drop the container cache 
+```
+After a drop operation the occupancy value should go down to 0 and rise from there.
+
+### Dropping single files/directories from the cache
+To drop a single file or container one can execute:
+```
+eos ns cache drop-single-file <fileid>
+```
+```
+eos ns cache drop-single-container <containerid>
+```
 
