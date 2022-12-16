@@ -1,4 +1,3 @@
-# Feature Blog
 This blog is used to track new features added to EOS.
 
 ## December 2022
