@@ -51,7 +51,7 @@ inspector -l
 eos space config default atime=3600
 ```
 
-* We support now secondary group permission evaluation with sysconfig setting `EOS_SECONDARY_GROUPS=1`
+* Supporting now secondary group permission evaluation with sysconfig setting `EOS_SECONDARY_GROUPS=1`
 * `eos register` is a new command which can be used to *inject` meta-data into EOS
 ```
 Usage: register [-u] <path> {tag1,tag2,tag3...}
@@ -85,7 +85,7 @@ Usage: register [-u] <path> {tag1,tag2,tag3...}
 ```
 ## November 2022
 * 
-* We use now a sharded cache for the ID mapping interface to get better parallelsim
-* EOS ships now *eosxd* and *eosxd3* based on libfuse3
+* Added a sharded cache for the ID mapping interface to get better parallelism
+* Shipping now *eosxd* based on libfuse2 and *eosxd3* on libfuse3
   * eosxd3 can be started using `-o clone_fd` to have one FUSE connection per thread
-* We support now the POSIX VTX bit e.g. as it is used in /tmp/
+* Support for the POSIX VTX bit has been added (e.g. as it is used in /tmp/)
