@@ -1,4 +1,5 @@
-# EOS Developments Blog
+# Feature Blog
+This blog is used to track new features added to EOS.
 
 ## December 2022
 * The file inspector daemon now reports access time and birth time distributions:
