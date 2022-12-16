@@ -2,6 +2,7 @@
 This blog is used to track new features added to EOS.
 
 ## December 2022
+___
 * The file inspector daemon now reports access time and birth time distributions:
 ```
 inspector -l
@@ -46,14 +47,15 @@ inspector -l
     kay=last tag=birthtime::files 0=1619 86400=6 604800=100002 7776000=1 157680000=13
 
 ```
-
+___
 * It is now possible to enable access time tracking e.g. with 1h precision:
 ```
 eos space config default atime=3600
 ```
-
+___
 * Supporting now secondary group permission evaluation with sysconfig setting `EOS_SECONDARY_GROUPS=1`
-* `eos register` is a new command which can be used to *inject` meta-data into EOS
+___
+* `eos register` is a new command which can be used to _inject_ meta-data into EOS
 ```
 Usage: register [-u] <path> {tag1,tag2,tag3...}
               :  when called without the -u flag the parent has to exist while the basename should not exist
@@ -84,9 +86,13 @@ Usage: register [-u] <path> {tag1,tag2,tag3...}
     uid=all gid=all ns.contention.read=42.11
     uid=all gid=all ns.contention.write=0
 ```
+___
 ## November 2022
-* 
+___
 * Added a sharded cache for the ID mapping interface to get better parallelism
+___
 * Shipping now *eosxd* based on libfuse2 and *eosxd3* on libfuse3
   * eosxd3 can be started using `-o clone_fd` to have one FUSE connection per thread
+___
 * Support for the POSIX VTX bit has been added (e.g. as it is used in /tmp/)
+___
