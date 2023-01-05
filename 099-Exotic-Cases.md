@@ -8,7 +8,7 @@ If you need to rename an FST host or change the port number, you can use the `eo
 
 To relocate filesystem 1 to foo.bar:1095 having QDB on `localhost:7777` you do:
 ```
-eos-config-inspect relocate-filesystem --fsid --new-fst-host foo.bar --new-fst-port 1095 --members localhost:7777
+eos-config-inspect relocate-filesystem --fsid 1 --new-fst-host foo.bar --new-fst-port 1095 --members localhost:7777
 ```
 
 3. *Restart* your MGM
