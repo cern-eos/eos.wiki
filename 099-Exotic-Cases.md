@@ -10,6 +10,6 @@ To relocate filesystem 1 to foo.bar:1095 having QDB on `localhost:7777` you do:
 ```
 eos-config-inspect relocate-filesystem --fsid 1 --new-fst-host foo.bar --new-fst-port 1095 --members localhost:7777
 ```
-
+3. *Verify/Rewrite* your *vid* rules, in case the hostname was used there 
 3. *Restart* your MGM
-4. Done!
+4. _Ready_
