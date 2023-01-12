@@ -3,8 +3,8 @@ The access interface `eos access` has the main purpose to define access control 
 ## Restricting access by users,group, host or domain name 
 
 The access interface allows to
-* manage blacklists of users, groups, hosts or domains which cannot access the instance via `eos ban` and `eos unban`
-* manage whitelists of users, groups, hosts or domains which can access the instance via `eos allow` and `eos unallow`
+* manage blacklists of users, groups, hosts, domains or tokens which cannot access the instance via `eos ban` and `eos unban`
+* manage whitelists of users, groups, hosts, domains or tokens which can access the instance via `eos allow` and `eos unallow`
 
 If you create a whitelist, only the listed entities are able to connect, otherwise receive an EPERM error. If you have a entry in a whitelist you can still configure a ban on that entry and it will stop access for this entity. 
 
@@ -63,12 +63,13 @@ eos unallow domain my.domain
 ### Creating _ban_ entries (blacklist)
 _ban_ entries define a blacklist.
 
-To ban a user,group host or domain you use the `ban` subcommand:
+To ban a user, group, host, domain or token you use the `ban` subcommand:
 ```
 eos access ban user foo
 eos access ban group bar
 eos access ban host myhost.my.domain
 eos access ban domain my.domain
+eos access ban token 1079aad2-927c-11ed-be62-0071c2181e97
 ```
 Clients matching any of these rules will be stalled 5 minutes (receive a *WAIT* response).
 
