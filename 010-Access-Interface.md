@@ -26,6 +26,9 @@ If we want to allow only a particular domain we do:
 ```
 eos allow my,domain
 ````
+
+*Warning:* keep in mind, that if you put an allow rule for a particular token, all other token don't work anymore!
+
 ### Displaying access rules
 The current access definitions can be show using:
 ```
@@ -73,6 +76,8 @@ eos access ban token 1079aad2-927c-11ed-be62-0071c2181e97
 ```
 Clients matching any of these rules will be stalled 5 minutes (receive a *WAIT* response).
 
+*Hint:* if you need to ban a token, the token voucher ID which you specifiy to block it, is shown as logid in the MGM logfile when the _IdMap_ function has been called. If you have the token available you can see the voucher ID by running `eos token --token zteos64:...`. 
+
 The defined blacklists are shown using `eos access ls`:
 ```
 eos access ls
@@ -93,6 +98,10 @@ eos access ls
 # ....................................................................................
 [ 01 ] my.domain
 # ....................................................................................
+# Banned Tokens ...
+# ....................................................................................
+[ 01 ] 1079aad2-927c-11ed-be62-0071c2181e97
+# ....................................................................................
 ```
 ### Removing _ban_ entries (blacklist)
 
@@ -102,6 +111,7 @@ eos access unban user foo
 eos access unban group bar
 eos access unban host myhost.my.domain
 eos access unban domain my.domain
+eos access unban token 1079aad2-927c-11ed-be62-0071c2181e97
 ```
 
 *Reminder:* it is not supported to use wildcards in any of the rule definitions for performance reasons!
