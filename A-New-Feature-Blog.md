@@ -2,6 +2,13 @@ This blog is used to track new features added to EOS.
 
 ## January 2023
 ___
+
+* Token identity mapping can now be controlled using `eos vid tokensudo always|strong|encrypted|never`
+  * always: identity in the token is always taken into account
+  * strong: identity in the token is not taken into account for unix authenticated clients
+  * encrypted: identity in the token is only taken into account for encrypted connections
+  * never: identity in the token is never taken into account
+
 * It is now possible to black-/whitelist EOS tokens using the _access__ interface. This allows e.g. to prevent arbitrary token generation by users and implement an approval process. When using the white list mode, all user created tokens appear in the logfile `/var/log/eos/mgm/TokenCmd.log e.g.
 ```
 230113 11:17:19 WARN  TokenCmd:218                   creating voucher=7630eb7e-932b-11ed-8d40-0071c2181e97 path=/eos/foo/ owner=4209354256 group=140226301634208 perm=rx expires=1673605339 token:'{ "token": {  "permission": "rx",  "expires": "1673605339",  "owner": "bar",  "group": "bar",  "generation": "1",  "path": "/eos/foo/",  "allowtree": true,  "vtoken": "",  "origins": [] },}'
