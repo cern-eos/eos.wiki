@@ -4,10 +4,10 @@ This blog is used to track new features added to EOS.
 ___
 
 * Token identity mapping can now be controlled using `eos vid tokensudo always|strong|encrypted|never`
-  * always: identity in the token is always taken into account
-  * strong: identity in the token is not taken into account for unix authenticated clients
-  * encrypted: identity in the token is only taken into account for encrypted connections
-  * never: identity in the token is never taken into account
+  * `always` - identity in the token is always taken into account
+  * `strong` - identity in the token is not taken into account for unix authenticated clients
+  * `ncrypted` - identity in the token is only taken into account for encrypted connections
+  * `never` - identity in the token is never taken into account
 
 * It is now possible to black-/whitelist EOS tokens using the _access__ interface. This allows e.g. to prevent arbitrary token generation by users and implement an approval process. When using the white list mode, all user created tokens appear in the logfile `/var/log/eos/mgm/TokenCmd.log e.g.
 ```
