@@ -390,12 +390,44 @@ Sometimes you might observe changes of the master under heavy load. If this happ
 EOS_QDB_MASTER_LEASE_MS="120000"
 ```
 
-# Add features using Configuration modules
-## With 5.2 Release
-### Backup your QDB database
+# Joining a node to a QDB raft cluster
+The procedure to add the node foo.bar:7777 to a QDB cluster is straight-forward. *QDB_PATH* has to be not existing and the *QDB* service will be down in any case when running this command on the new/unconfigured node:
+```
+eos daemon config qdb qdb new observer
+```
+To get the node join as a member you run three commands
+```
+1 [ @newnode ] : systemctl start eos5-qdb@qdb
+```
+=> `eos daemon config qdb qdb info` will show the new node as an observer
+```
+2 [ @leader  ] : eos daemon config qdb qdb add foo.bar:7777
+```
+=> `eos daemon config qdb qdb info` will show the new node as lagging behind until it is synchronized
+```
+3 [ @leader  ] : eos daemon config qdb qdb promote foo.bar
+```
+=> `eos daemon config qdb qdb info` will show the new node as a member of the cluster.
+
+
+Check the state
+
+ 
+
+
+
+
+
+
+# Replacing a node in a 3 node QDB setup
+
+## Backup your QDB database
 ```
 eos daemon config qdb qdb backup
 ```
+# Add features using Configuration modules
+## With 5.2 Release
+
 
 ### Enable http access with a configuration module
 This will configure your instance to provide http(s) access.
