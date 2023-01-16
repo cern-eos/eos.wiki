@@ -422,7 +422,7 @@ Remove that node on the leader from the membership:
 ```
 2 [ @leader    ] : eos daemon config qdb qdb remove foo.bar:7777
 ```
-Optionally delete *QDB* database files on foo.bar:777 (don't run this on the LEADER!!!!):
+Optionally delete *QDB* database files on foo.bar:7777 (don't run this on the LEADER !!!!):
 ```
 3 [ @drainnode ] : rm -rf /var/lib/qdb/
 ```
