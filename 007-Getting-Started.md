@@ -396,30 +396,37 @@ The procedure to add the node foo.bar:7777 to a QDB cluster is straight-forward.
 eos daemon config qdb qdb new observer
 ```
 To get the node join as a member you run three commands
+On the new node:
 ```
 1 [ @newnode ] : systemctl start eos5-qdb@qdb
 ```
-=> `eos daemon config qdb qdb info` will show the new node as an observer
+=> `eos daemon config qdb qdb info` will not show the new node as an observer. The *QDB* logfile `/var/log/eos/qdb/xrdlog.qdb` will say, this new *QDB* node is still in limbo state and needs to be added!
 ```
+On the elected leader node:
 2 [ @leader  ] : eos daemon config qdb qdb add foo.bar:7777
 ```
-=> `eos daemon config qdb qdb info` will show the new node as lagging behind until it is synchronized
+=> `eos daemon config qdb qdb info` will show the new node as replicating and LAGGING until the synchronization is complete and status will be UP-TO-DATE. The new node is not yet a member of the cluster quorum.
 ```
+On the elected leader node:
 3 [ @leader  ] : eos daemon config qdb qdb promote foo.bar
 ```
-=> `eos daemon config qdb qdb info` will show the new node as a member of the cluster.
+=> `eos daemon config qdb qdb info` will show the new node as a member of the cluster under NODES.
 
-
-Check the state
-
- 
-
-
-
-
-
-
-# Replacing a node in a 3 node QDB setup
+# Replacing/Removing a node in a 3 node QDB setup
+To replace or remove node foo.bar:7777 one needs only two to three steps:
+Shutdown *QDB* on that node:
+```
+1 [ @drainnode ] : systemctl stop eos5-qdb@qdb
+```
+Remove that node on the leader from the membership:
+```
+2 [ @leader    ] : eos daemon config qdb qdb remove foo.bar:7777
+```
+Optionally delete *QDB* database files on foo.bar:777 (don't run this on the LEADER!!!!):
+```
+3 [ @drainnode ] : rm -rf /var/lib/qdb/
+```
+Now run the _join_ procedure from the previous section on the node, which should replace the decomissioned member!
 
 ## Backup your QDB database
 ```
