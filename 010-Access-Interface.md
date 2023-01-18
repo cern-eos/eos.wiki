@@ -169,6 +169,11 @@ eos ns stat
 * _stalltime_ - time in _seconds_ requests are stalles currently for this user
 * _status - `user-OK`:no limit applies `user-LIMIT`: using more than 90% of allowed `user-OL`: exceeding the allowed limit
 
+A user request hitting a thread-pool (with exceeded user limit!) is not served but receives a *WAIT* response: this request is stalled for _stalltime_ seconds and the client can retry the request after the given period has passed. 
+
+*Hint:* thread-limits can lead to longer client starvation periods in some cases of long overload periods because
+previous stalls of requests don't change the probability that a client is repeatedly stalled!
+
 ## Rate Limiting Rules
 It is possible to define a maximum _operations/s_ rate for individual meta-data operations. These limits can be defined for single users and/or for all users (catch-all wildcard limit). First user limits are checked, then catch-all limits for all users.
 
