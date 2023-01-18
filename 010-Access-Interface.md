@@ -116,7 +116,61 @@ eos access unban token 1079aad2-927c-11ed-be62-0071c2181e97
 
 *Reminder:* it is not supported to use wildcards in any of the rule definitions for performance reasons!
 
- 
+## Redirecting Requests
+It is possible to redirect all requests to a new target. Additionally a _hold_ time can be specified, which means that before a redirection happens a request is hold for _hold_ ms. This mechanism can be used to deploy a throttling front-end. 
+
+### Add/Remove a redirects
+Redirect all requests to `foo.bar:1094`:
+```
+eos set redirect foo.bar:1094
+```
+Redirect all requests to `foo.bar:1094` with a 10ms delay:
+```
+eos set redirect foo.bar:1094:10
+```
+
+Remove a redirection rule:
+```
+eos rm redirect 
+```
+## Thread Limiting Rules
+The EOS *MGM* process provides a thread-pool to handle user requests. The default setting is to have 8 threads always ready and to dynamically expand the thread-pool to 256 threads if needed. These values are defined in `/etc/xrd.cf.mgm` for the old and `/etc/eos/config/mgm/mgm` for the new configuration `xrd.sched mint 8 maxt 256 idle 64`. _mint_ is the minimum number of threads ready, _maxt_ is the maximum number of threads running, _idle_ is the time after which unused threads are retired. To avoid that a single user (who is running many clients doing more parallel requests than _maxt_) hijacks the MGM thread pool and consumes all resources, it is possible to set the maximum number of threads a single user can use at the same time. 
+To define the maximum number of threads per user for any user you do:
+```
+eos access set limit 500 threads:*
+```
+To define the maximum number of threads for a specific user _foo_ you do:
+```
+eos access set limit 100 threads:foo
+```
+To remove a wildcard rule you do:
+```
+eos access rm limit threads:*
+```
+or a specific:
+```
+eos access rm limit threads:foo
+```
+Hint: the state of the thread pool and if limits are applied is shown at the end of the `eos ns stat` output:
+```
+eos ns stat
+...
+┌────────┬───────┬────────┬─────┬──────┬─────────┬────────────────┐
+│     uid│threads│sessions│limit│stalls│stalltime│          status│
+└────────┴───────┴────────┴─────┴──────┴─────────┴────────────────┘
+    28944       1        1   100      0         1          user-OK 
+    80912       8        0    10      0         1          user-OK 
+```
+* _uid_ - user id
+* _threads_ - number of active threads in this moment
+* _sessions_ - number of client sessions
+* _limit_ - current limit applying to this user (can be a catch all or specific limit)
+* _stalls_ - number of times this user has received a stall due to thread-pool excess
+* _stalltime_ - time in _seconds_ requests are stalles currently for this user
+* _status - `user-OK`:no limit applies `user-LIMIT`: using more than 90% of allowed `user-OL`: exceeding the allowed limit
+
+## Rate Limiting Rules
+It is possible to define a maximum _operations/s_ rate for individual meta-data operations. These limits can be defined for single users and/or for all users (catch-all wildcard limit). First user limits are checked, then catch-all limits for all users.
 
 
 
