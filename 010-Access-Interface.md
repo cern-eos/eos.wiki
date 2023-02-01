@@ -200,7 +200,7 @@ Examples to define these are shown here:
 ```
  access stallhosts add stall foo*.bar           : Add foo*.bar to the list of hosts which are stalled by limit rules (white list)
  access stallhosts remove stall foo*.bar        : Remove foo*.bar from the list of hosts which are stalled by limit rules (white list)
- access stallhosts add nostall foo*.bar         : Add foo*.bar to the list of hosts whcih are never stalled by limit rules (black list)
+ access stallhosts add nostall foo*.bar         : Add foo*.bar to the list of hosts which are never stalled by limit rules (black list)
  access stallhosts remove nostall foo*.bar      : Remove foo*.bar from the list of hosts which are never stalled by limit rules (black list)
 
 ```
