@@ -175,10 +175,35 @@ A user request hitting a thread-pool (with exceeded user limit!) is not served b
 previous stalls of requests don't change the probability that a client is repeatedly stalled!
 
 ## Rate Limiting Rules
-It is possible to define a maximum _operations/s_ rate for individual meta-data operations. These limits can be defined for single users and/or for all users (catch-all wildcard limit). First user limits are checked, then catch-all limits for all users.
+It is possible to define a maximum _operations/s_ rate for individual meta-data operations. These limits can be defined for single users and/or for all users (catch-all wildcard limit). First user limits are checked, then catch-all limits for all users. Limits are defined in Hz as natural numbers. A limit of 0 sends a *WAIT 5s* (smeared +- 5s) response to clients for the configured request type. All this is only valid for non-FUSE clients. FUSE clients receive the error EACCES, when a limit is reached to avoid that mounts lock-up!
 
+Examples:
+```
+ access set limit 100  rate:user:*:OpenRead     : Limit the open for read rate to a frequency of 100 Hz for all users
+ access set limit 0    rate:user:ab:OpenRead    : Limit the open for read rate for the ab user to 0 Hz, to continuously stall it
+ access set limit 2000 rate:group:zp:Stat       : Limit the stat rate for the zp group to 2kHz
+```
 
+The MGM enforces the given operation rate by delaying responses to match the nominal _operation/s_ setting for a given operation/user. 
+The behavior changes when a limit is reached and a users exhausts his allowed thread limit or the global thread pool is saturated: the MGM does not regulate anymore the rate but sends *WAIT* responses.  
 
+*Note 1:* when the *WAIT* response mechanism is triggered, it triggers for any kind of operation until no single limit is exceeded anymore! To summarize, if a user excesses his open/s rate and the thread pool, also his deletion commands will get stalled. 
+
+*Note 2:* All limits starting with *Eosxd::* (these are operation counters for FUSE clients!) trigger the severe *WAIT* response mechanism only for the given operation, they have no impact on other operations.
+
+## White or Blacklisting Hosts which can be stalled
+For certain use cases we want to exclude limits depending on the client host issuing the commands. An example are for example protocol gateways (e.g. CIFS server), which we don't want to throttle or a backup machinery, which can easily trigger rate limits.
+
+To allow this, one can define a whitelist (which hosts can actually be stalled) or a blacklist (which hosts should never be stalled). 
+
+Examples to define these are shown here:
+```
+ access stallhosts add stall foo*.bar           : Add foo*.bar to the list of hosts which are stalled by limit rules (white list)
+ access stallhosts remove stall foo*.bar        : Remove foo*.bar from the list of hosts which are stalled by limit rules (white list)
+ access stallhosts add nostall foo*.bar         : Add foo*.bar to the list of hosts whcih are never stalled by limit rules (black list)
+ access stallhosts remove nostall foo*.bar      : Remove foo*.bar from the list of hosts which are never stalled by limit rules (black list)
+
+```
 
 
 
