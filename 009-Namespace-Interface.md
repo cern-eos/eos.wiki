@@ -486,161 +486,93 @@ It is recommend in case of many users to use the `eos ns stat -a -n` switch to a
 
 ## Counter Legend
 ```
-Access
-AccessControl
-AdjustReplica
-AttrGet
-AttrLs
-AttrRm
-AttrSet
-BulkRequestBusiness::getBulkRequest
-BulkRequestBusiness::getStageBulkRequest
-BulkRequestBusiness::saveBulkRequest
-Cd
-Checksum
-Chmod
-Chown
-Commit
-CommitFailedFid
-CommitFailedNamespace
-CommitFailedParameters
-CommitFailedUnlinked
-ConversionDone
-ConversionFailed
-CopyStripe
-Delay::threads::101090
-Delay::threads::101981
-Delay::threads::105677
-Delay::threads::111112
-Delay::threads::111951
-Delay::threads::113584
-Delay::threads::115234
-Delay::threads::115817
-Delay::threads::116051
-Delay::threads::116658
-Delay::threads::118654
-Delay::threads::118667
-Delay::threads::120115
-Delay::threads::120525
-Delay::threads::123434
-Delay::threads::124415
-Delay::threads::12530
-Delay::threads::127773
-Delay::threads::129077
-Delay::threads::129588
-Delay::threads::133156
-Delay::threads::133981
-Delay::threads::134033
-Delay::threads::134109
-Delay::threads::135182
-Delay::threads::135609
-Delay::threads::135744
-Delay::threads::136629
-Delay::threads::136944
-Delay::threads::137566
-Delay::threads::139401
-Delay::threads::139425
-Delay::threads::145178
-Delay::threads::145263
-Delay::threads::145858
-Delay::threads::146718
-Delay::threads::147531
-Delay::threads::14768
-Delay::threads::150584
-Delay::threads::151878
-Delay::threads::152755
-Delay::threads::152953
-Delay::threads::154586
-Delay::threads::154891
-Delay::threads::155762
-Delay::threads::156340
-Delay::threads::18118
-Delay::threads::22043
-Delay::threads::23732
-Delay::threads::28489
-Delay::threads::3118
-Delay::threads::3220
-Delay::threads::49361
-Delay::threads::51368
-Delay::threads::55594
-Delay::threads::62163
-Delay::threads::69470
-Delay::threads::69676
-Delay::threads::74835
-Delay::threads::75436
-Delay::threads::7592
-Delay::threads::84565
-Delay::threads::88686
-Delay::threads::91991
-Delay::threads::92961
-Delay::threads::93955
-Delay::threads::95535
-Delay::threads::9625
-Delay::threads::99224
-Delay::threads::99483
-DrainCentralFailed
-DrainCentralStarted
-DrainCentralSuccessful
-Drop
-DropStripe
-DumpMd
-EAccess
-Eosxd::ext::BEGINFLUSH
-Eosxd::ext::CREATE
-Eosxd::ext::CREATELNK
-Eosxd::ext::DELETE
-Eosxd::ext::DELETELNK
-Eosxd::ext::ENDFLUSH
-Eosxd::ext::GET
-Eosxd::ext::GETCAP
-Eosxd::ext::GETLK
-Eosxd::ext::LS
-Eosxd::ext::LS-Entry
-Eosxd::ext::MKDIR
-Eosxd::ext::MV
-Eosxd::ext::RENAME
-Eosxd::ext::RM
-Eosxd::ext::RMDIR
-Eosxd::ext::SET
-Eosxd::ext::SETDIR
-Eosxd::ext::SETFILE
-Eosxd::ext::SETLK
-Eosxd::ext::SETLKW
-Eosxd::ext::SETLNK
-Eosxd::ext::UPDATE
-Eosxd::int::AuthRevocation
-Eosxd::int::BcConfig
-Eosxd::int::BcDeletion
-Eosxd::int::BcDeletionExt
-Eosxd::int::BcDropAll
-Eosxd::int::BcMD
-Eosxd::int::BcMDSup
-Eosxd::int::BcRefresh
-Eosxd::int::BcRefreshExt
-Eosxd::int::BcRefreshExtSup
-Eosxd::int::BcRefreshSup
-Eosxd::int::BcRelease
-Eosxd::int::BcReleaseExt
-Eosxd::int::DeleteEntry
-Eosxd::int::FillContainerCAP
-Eosxd::int::FillContainerMD
-Eosxd::int::FillFileMD
-Eosxd::int::Heartbeat
-Eosxd::int::MonitorCaps
-Eosxd::int::MonitorHeartBeat
-Eosxd::int::RefreshEntry
-Eosxd::int::ReleaseCap
-Eosxd::int::SendCAP
-Eosxd::int::SendMD
-Eosxd::int::Store
-Eosxd::int::ValidatePERM
-Eosxd::prot::LS
-Eosxd::prot::SET
-Eosxd::prot::STAT
-Eosxd::prot::evicted
-Eosxd::prot::mount
-Eosxd::prot::offline
-Eosxd::prot::umount
+Access                                     - internal access function checking permissions
+AccessControl                              - usage of 'eos access' commands
+AdjustReplica                              - usage of 'eos file adjustreplica' commands
+AttrGet                                    - internal get xattr calls
+AttrLs                                     - internal list xattr calls
+AttrRm                                     - internal delete xattr calls 
+AttrSet                                    - internal set xattr calls
+BulkRequestBusiness::getBulkRequest        - CTA get bulk request calls
+BulkRequestBusiness::getStageBulkRequest   - CTA get stage bulk request calls
+BulkRequestBusiness::saveBulkRequest       - CTA save bulk request calls
+Cd                                         - internal cd calls
+Checksum                                   - checksum calls
+Chmod                                      - chmod calls 
+Chown                                      - chown calls
+Commit                                     - commit calls (triggered by each replica closed on an FST)
+CommitFailedFid                            - internal meta-data mismatch during commit concerning file id
+CommitFailedNamespace                      - internal failure when commiting an update to the namespace
+CommitFailedParameters                     - commit call misses parameters
+CommitFailedUnlinked                       - commit on a file which had already been deleted
+ConversionDone                             - successful conversions
+ConversionFailed                           - failed conversoins
+CopyStripe                                 - calls to copy a stripe from one filesystem to another 
+Delay::threads::101090                     - number of times a thread for user 101090 has been delayed to enforce a rate limit
+Delay::threads::101981                     - as above for user 101981 aso ...
+DrainCentralFailed                         - number of failed drain jobs
+DrainCentralStarted                        - number of started drain jobs
+DrainCentralSuccessful                     - number of successful drain jobs
+Drop                                       - calls to drop a replica
+DropStripe                                 - calls of function to drop a stripe via 'eos file drop'
+DumpMd                                     - calls to dump meta-data (unused when meta-data in fst XATTR)
+EAccess                                    - access is forbidden due to some 'eos access' settings
+Eosxd::ext::BEGINFLUSH                     - calls indicating a FUSE client starts to flush its journal
+Eosxd::ext::CREATE                         - calls to create a file via FUSE
+Eosxd::ext::CREATELNK                      - calls to create a symlink via FUSE
+Eosxd::ext::DELETE                         - calls to delete a file via FUSE
+Eosxd::ext::DELETELNK                      - calls to delete a link via FUSE
+Eosxd::ext::ENDFLUSH                       - calls indicating a FUSE client finished flushing its journal
+Eosxd::ext::GET                            - calls to retrieve meta-data from a FUSE client
+Eosxd::ext::GETCAP                         - calls to retrieve a capability from a FUSE client
+Eosxd::ext::GETLK                          - calls to retrieve a lock from a FUSE client
+Eosxd::ext::LS                             - calls to retrieve a directory listing from a FUSE client
+Eosxd::ext::LS-Entry                       - number of entries retrieved by listing calls from FUSE clients
+Eosxd::ext::MKDIR                          - calls to create a directory from FUSE clients
+Eosxd::ext::MV                             - calls to move files between directories from FUSE clients
+Eosxd::ext::RENAME                         - calls to change a file name within a directory from FUSE clients
+Eosxd::ext::RM                             - calls to delete a file from FUSE clients
+Eosxd::ext::RMDIR                          - calls to delete a directory from FUSE clients
+Eosxd::ext::SET                            - calls to create meta-data from FUSE clients
+Eosxd::ext::SETDIR                         - calls to create directory meta-data from FUSE clients
+Eosxd::ext::SETFILE                        - calls to create file meta-data from FUSE clients
+Eosxd::ext::SETLK                          - calls to create a shared lock from FUSE clients
+Eosxd::ext::SETLKW                         - calls to create an exclusive lock from FUSE clients 
+Eosxd::ext::SETLNK                         - calls to create a symbolic link
+Eosxd::ext::UPDATE                         - calls to update meta-data
+Eosxd::int::AuthRevocation                 - number of capabilities revoked by FUSE clients
+Eosxd::int::BcConfig                       - broadcast calls with FUSE configuration
+Eosxd::int::BcDeletion                     - broadcast calls with FUSE deletions triggered by FUSE clients
+Eosxd::int::BcDeletionExt                  - broadcast calls with FUSE deletion triggered by non-FUSE clients
+Eosxd::int::BcDropAll                      - broadcast calls to drop all capabilities on a FUSE client
+Eosxd::int::BcMD                           - broadcast calls to send meta-data to a FUSE client
+Eosxd::int::BcMDSup                        - broadcast calls suppressed by suppression rules 'eos fusex conf'
+Eosxd::int::BcRefresh                      - broadcast calls to tell a FUSE client to refresh meta-data
+Eosxd::int::BcRefreshExt                   - broadcast calls to tell a FUSE client to refresh meta-data triggered by non-FUSE clients
+Eosxd::int::BcRefreshExtSup                - broadcast calls to tell a FUSE client to refresh meta-data triggered by non-FUSE clients suppressed by suppresion rules 'eos fusex conf'
+Eosxd::int::BcRefreshSup                   - broadcast calls to tell a FUSE client to refresh meta-data suppressed by suppression rules 'eos fusex conf'
+Eosxd::int::BcRelease                      - calls to release a capability to a FUSE client
+Eosxd::int::BcReleaseExt                   - calls to release a capability to a FUSE client triggered by non-FUSE clients
+Eosxd::int::DeleteEntry                    - calls to delete an entry to a FUSE client
+Eosxd::int::FillContainerCAP               - calls to fill a capability for a given container for a FUSE client
+Eosxd::int::FillContainerMD                - calls to fill container meta-data for a FUSE client
+Eosxd::int::FillFileMD                     - calls to fill file meta-data for a FUSE client
+Eosxd::int::Heartbeat                      - heartbeats from FUSE clients received
+Eosxd::int::MonitorCaps                    - internal calls monitoring (expiring) capabilities of FUSE clients
+Eosxd::int::MonitorHeartBeat               - internal calls monitoring (expiring) FUSE client heartbeats responsible for eviction of clients missing heartbeats
+Eosxd::int::RefreshEntry                   - internal refresh entry calls
+Eosxd::int::ReleaseCap                     - internal release capability calls
+Eosxd::int::SendCAP                        - calls to send a capability to FUSE clients
+Eosxd::int::SendMD                         - calls to send meta-data to FUSE clients
+Eosxd::int::Store                          - calls to store a capability
+Eosxd::int::ValidatePERM                   - calls to validate permissions when an attached capability didn't grant the required permissions
+Eosxd::prot::LS                            - protocol calls to for listing
+Eosxd::prot::SET                           - protocol calls to set meta-data          
+Eosxd::prot::STAT                          - protocol calls to stat meta-data
+Eosxd::prot::evicted                       - counter marking a client evicted (2 minutes no heart-beat)
+Eosxd::prot::mount                         - number clients mount the filesystem
+Eosxd::prot::offline                       - counter marking a client as offline (30 seconds no heart-beat)
+Eosxd::prot::umount                        - number clients unmount the filesystem
 Exists
 FileInfo
 Find
